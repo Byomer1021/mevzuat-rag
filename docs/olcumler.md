@@ -1196,3 +1196,12 @@ başka konu 3/4. e5: 7/5, 0/9, 9/18, 7/8, 14/16, 7/7.
 **Ne anlama gelmiyor.** Tek koşu, tek test seti, 106 soru. Sorular ağırlıkla
 lisans yönetmeliğinden. Etiket uyumu (K-026) henüz tamamlanmadı.
 
+**Sonradan (2026-11-28): e5 + madde düzeninde kalan hatalar.** R@5'te tam
+bulunamayan 44 soru (birincil, n = 106). 7'sinde kanıtın bir kısmı bulundu.
+Tam isabetin sırası: 9 soruda 6-10 arası, 35 soruda 10'un ötesinde. Çok
+maddeli 10 sorunun 9'u kaçıyor (tek maddeli 96'nın 35'i). e5'in kendi
+tokenizer'ıyla, dizine giren biçimde ("passage: " + belge adı + metin)
+sayıldı: kaçan 44 sorunun 9'unda altın madde 512 tokenı aşıyor
+(yatay-gecis/m4, yaz-ogretimi/m11, erasmus/m6, staj-muhendislik/m9). 3'ünde
+kanıt cümlesi sınırın ötesinde (q116, q137, q139), model onu hiç görmüyor.
+

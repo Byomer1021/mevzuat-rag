@@ -319,6 +319,29 @@ hands the language model half of the answer. The lenient rule is generous to win
 fragment may not answer the question. What it shows is where the gain comes from. Much of it is not a
 better ranking but the fact that an article keeps the answer sentence whole.
 
+**Remaining errors and possible fixes.** With the best configuration (articles and e5), 44 of the 106
+questions still miss part of their evidence at R@5. Most are not near misses. In 9 of them the full
+evidence appears at ranks 6 to 10, and in 35 it is not in the top 10 at all. The errors have several
+sources.
+
+- *FAQ pages, guides and curricula* (14 questions). Student words such as AKTS, course or application
+  occur on hundreds of curriculum and FAQ pages, which crowd out the regulation. Keeping these sources
+  in a separate pool, as the demo already does for web pages, could help.
+- *Multi-article questions.* Nine of the ten miss at least one of their articles, since both must reach
+  the top 5. Retrieving per sub-question would address this.
+- *Right document, wrong article* (9) and *look-alike documents* (7). The regulation for students who
+  entered before 2017 repeats many articles of the current one. Filtering by the student's entry year
+  would remove it from most searches.
+- *Vocabulary mismatch* (7 questions retrieve an article on another topic). Students say "büt" and
+  "final", the regulation says "D sınavı" and "yarıyıl sonu sınavı". Rewriting the question into the
+  regulation's terms before retrieval is a cheap fix to try.
+- *Long articles.* In 9 of the 44 misses the gold article exceeds e5's 512-token input. In 3 of them
+  the answer sentence lies beyond the cut, so the model never reads it. Splitting long articles into
+  their numbered paragraphs would keep each rule whole and short.
+
+None of these fixes was tested. They are directions for future work, and the frozen test set cannot be
+used to tune them.
+
 ## 8 Ablation
 
 We removed the document-title prefix from both conditions and ran the test set once more.
