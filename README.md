@@ -1,27 +1,74 @@
 # mevzuat-rag
 
 **Üniversite yönetmeliklerine sorulan Türkçe soruları ilgili madde ve sayfayı
-göstererek yanıtlayan, cevap belgede yoksa "bilmiyorum" diyen bir RAG sistemi.
-Projenin asıl çıktısı, hangi tasarım kararının sonucu ne kadar değiştirdiğinin
-ölçümü.**
+göstererek yanıtlayan bir RAG sistemi. Projenin asıl çıktısı, hangi tasarım
+kararının sonucu ne kadar değiştirdiğinin ölçümü.**
 
 *A Turkish retrieval-augmented QA system over university regulations that
-cites the article it answers from and abstains when the documents don't
-contain the answer, plus a measured comparison of the chunking and retrieval
-choices behind it.*
+cites the article and page it answers from, plus a controlled measurement of
+the chunking choice behind it: article chunks against the same number of
+fixed-length windows.*
 
 ---
 
 ## Durum
 
-GTÜ'de NLP dersi projesi (CSE 484); 19 Ekim - 17 Aralık 2026. Öneri 21
-Ekim, ara rapor 5 Kasım.
+GTÜ'de NLP dersi projesi (CSE 484), 19 Ekim - 17 Aralık 2026, dört kişilik
+ekip. Test seti 11 Kasım'da donduruldu, yöntem test setinde bir kez koşuldu,
+final raporu hazır: [docs/raporlar/final.md](docs/raporlar/final.md), IEEE
+biçiminde PDF [docs/raporlar/ieee/final.pdf](docs/raporlar/ieee/final.pdf).
+Kim ne yaptı raporun Ek B'sinde.
 
-**Hafta 0: bilgi tabanı toplandı, arama tabanı ve değerlendirme kodu hazır;
-henüz soru seti yok, arama başarısı ölçülmedi.** Bu sayfaya her sayı
-ölçüldüğü anda girer. Ölçülmemiş sayı yazılmaz.
+Buradaki her sayının kaynağı [docs/olcumler.md](docs/olcumler.md).
+Ölçülmemiş sayı yazılmaz.
 
-Şu ana kadar ölçülen:
+## Sonuç
+
+Araştırma sorusunun cevabı **evet, iki arama yönteminde de.** Madde sınırından
+bölmek, aynı sayıda 721 karakterlik pencereye göre kanıt cümlesini ilk 5
+sonuçta daha sık getiriyor ve farkın %95 aralığı iki yöntemde de sıfırın
+üstünde. Test seti elle yazılmış 150 soru (sha256 `b4bae07e3a80`). Ana küme,
+kanıtı madde düzenindeki 49 PDF'te olan 106 soru.
+
+| arama | pencere R@5 | madde R@5 | fark [%95] | McNemar (yalnız madde / yalnız pencere) |
+|---|---|---|---|---|
+| BM25 | 0.274 | 0.377 | +0.104 [+0.033, +0.179] | 15 / 4, p = 0.019 |
+| e5 (multilingual-e5-base) | 0.429 | 0.618 | +0.189 [+0.085, +0.288] | 26 / 7, p = 0.001 |
+
+Tam tablo (R@1, R@10, MRR@10, aralıklar): [results/sonuc.md](results/sonuc.md),
+[olcumler §21](docs/olcumler.md).
+
+- **Belge adı öneki olmadan** sonuç değişmiyor: BM25 +0.118 [+0.052, +0.193],
+  e5 +0.146 [+0.057, +0.241].
+- **Kanıtı herhangi bir PDF'te olan 123 soruda** da aynı: BM25 +0.089, e5
+  +0.167, iki aralık da sıfırın üstünde.
+- **Kazancın bir kısmı kesimden.** Pencereler 106 sorunun 25'inde kanıt
+  cümlesini ikiye bölüyor. Kanıtın herhangi bir parçasının yettiği gevşek
+  ölçütte BM25 farkı +0.019 [-0.047, +0.090] ile sıfırdan ayrılmıyor, e5
+  farkı +0.099 [+0.000, +0.194] ile tam sınırda
+  ([results/bolunme/](results/bolunme/), [olcumler §15](docs/olcumler.md)).
+- **Etiket uyumu.** Soruları yazmamış iki ekip üyesi 40 soruyu yeniden
+  etiketledi. Cevaplanabilirlikte Cohen's κ 0.76 (40'ta 37). İkisinin de
+  cevap bulduğu soruların %87'sinde en az bir ortak madde var
+  ([results/uyum.md](results/uyum.md), [olcumler §22](docs/olcumler.md)).
+- **Cevap üretimi (dev, elle ve model adları gizli puanlandı).** Cevaplı 43
+  soruda Qwen3-8B 0.686, Qwen3-4B 0.535. Demo 8B ile çalışıyor
+  ([olcumler §20](docs/olcumler.md)).
+
+**Kalan hatalar ve sınırlar.**
+
+- En iyi düzende (e5, madde) bile 106 sorunun 44'ünde kanıt ilk 5'te tam
+  değil. En büyük grup: rehberler, SSS PDF'leri ve öğretim planları
+  yönetmeliği dışarı itiyor (14 soru). Sonra doğru belgede yanlış madde (9) ve
+  başka birimin ya da eski sürümün benzer kuralı (7)
+  ([results/hata/e5-test-madde.md](results/hata/e5-test-madde.md)).
+- Örtüşen pencereler denenmedi. Madde, örtüşen pencereleri de geçer demiyoruz.
+- Model, belgelerin cevaplamadığı 8 dev sorusunun yalnız 2'sinde "bilmiyorum"
+  dedi. Cevapları tek kişi puanladı. Demonun kendi düzeni (5 belge + 2 web
+  parçası) üretildi ama puanlanmadı.
+- Tek üniversite, tek test seti.
+
+## Bilgi tabanı
 
 - **114 kaynak:** 56 GTÜ yönetmelik/yönergesi (Kalite Ofisi dizininden,
   yürürlükteki revizyon), YÖK geçiş yönetmeliği, site taramasından seçilen 31
@@ -46,8 +93,7 @@ henüz soru seti yok, arama başarısı ölçülmedi.** Bu sayfaya her sayı
   maddelerin %60.1'i bölünüyor, sabit parçaların %61.8'i birden çok maddeye
   değiyor ([olcumler §10](docs/olcumler.md)).
 
-Ayrıntılar: [olcumler §2-10](docs/olcumler.md). Takvim:
-[on-rapor §8](docs/on-rapor.md).
+Ayrıntılar: [olcumler §2-10](docs/olcumler.md).
 
 ## Araştırma sorusu
 
@@ -76,6 +122,7 @@ Proje adım adım kayıt altında tutuluyor. Nasıl tutulduğu:
 | [on-rapor.md](docs/on-rapor.md) | tanımın gerçek kısıtlara oturtulmuş hali, kapsam, açık sorular, takvim |
 | [oneri.md](docs/oneri.md) | dersin öneri formuna giden metin (İngilizce) |
 | [olcumler.md](docs/olcumler.md) | numaralı ölçüm günlüğü; her sayının kaynağı burada |
+| [raporlar/final.md](docs/raporlar/final.md) | final raporu (İngilizce), IEEE biçiminde PDF'i [raporlar/ieee/](docs/raporlar/ieee/) altında |
 | [kararlar.md](docs/kararlar.md) | tasarım kararları ve gerekçeleri |
 | [soru-yazma.md](docs/soru-yazma.md) | test seti sorularını yazma kuralları ve aracı |
 | [gunluk/](docs/gunluk/) | gün gün ne yapıldı, ne çıktı, sırada ne var |
