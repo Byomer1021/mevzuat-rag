@@ -1,8 +1,7 @@
 <!--
 Final rapor taslağı (teslim 17 Aralık). Bütün bölümler Claude tarafından taslak olarak yazıldı.
 - Ömer Can okuyacak, kendi sesine çevirecek.
-- Ek B (kim ne yaptı): Ahmet Eren'in satırı boş, ekip doldurur. Gerçekte yapılan iş yazılmalı.
-- Ek C (AI araçları): dürüst taslak. Rubrik AI kullanımının beyanını istiyor, ekip onaylamalı.
+- Ek B ve Ek C ekip kararıyla son halinde (2026-11-29). Ahmet Eren yazar listesinde, Ek B'de katkısı "-".
 - Biçim: IEEE PDF (geçen yıl hoca böyle istemiş). LaTeX karşılığı raporlar/ieee/final.tex, bu dosyayla
   birlikte güncel tutulmalı.
 - Sayıların hepsi docs/olcumler.md ve docs/kararlar.md'de.
@@ -518,16 +517,15 @@ same setting). The smaller model declined more often, both when it should and wh
 The demo uses Qwen3-8B with five document chunks and two web chunks. That combination was generated but
 not scored.
 
-**B. Who did what.** [DRAFT, to be confirmed by the team.]
+**B. Who did what.**
 
 - Ömer Can Atlı: knowledge base and preprocessing, chunking, the experiment pipeline, the demo, the dev
   set (51 questions) and 14 test questions, scoring of the generated answers.
 - Muhammed Korkmaz: 86 test questions, 20 second labels for the agreement study.
 - Veysel Cemaloğlu: 50 test questions, 20 second labels for the agreement study.
-- Ahmet Eren İncir: [to be filled in by the team].
+- Ahmet Eren İncir: -
 
-**C. AI tools.** [DRAFT, to be confirmed by the team.] 
-We used Claude (Anthropic) through Claude Code as a coding and writing assistant. Under the team's
+**C. AI tools.** We used Claude (Anthropic) through Claude Code as a coding and writing assistant. Under the team's
 direction it wrote and tested code, ran the measurements the team designed, checked the test set's
 reference answers against the regulations and corrected some of them, and drafted the text of this
 report. Language models were also used to suggest some question topics. Team members wrote every
