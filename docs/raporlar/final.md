@@ -2,7 +2,7 @@
 Final rapor taslağı (teslim 17 Aralık). Durum:
 - Yazıldı, okunacak: Abstract, 3 Data, 4 Method, 5 Experimental setup, 6 Results, 7 Error analysis,
   8 Ablation. Son koşu 28 Kasım'da yapıldı (olcumler §21, results/sonuc.md).
-- Kalan: 3.3'teki uyum sonucu (Muhammed'in etiketleri), 9 Limitations, ekler.
+- Kalan: 1 Introduction, 2 Related work (Ömer Can), 9 Limitations, ekler. Uyum sonucu 3.3'te (olcumler §22).
 - Ömer Can: 1 Introduction, 2 Related work (araştırma lideri bölümü dahil).
 - Kayıtlar: sayıların hepsi docs/olcumler.md ve docs/kararlar.md'de, bölüm numaraları yorumlarda.
 -->
@@ -130,7 +130,18 @@ the regulation does not answer clearly.
 stratified by type) are labelled again by the other author, who does not see the original labels. We
 report Cohen's κ for answerability and type, and the share of questions where both labellers point to
 the same article, the same document and the same evidence sentence. The protocol was fixed before the
-second labels were collected (decision K-026). [Results after 30 November.]
+second labels were collected (decision K-026).
+
+The two labels agree on answerability for 37 of the 40 questions (Cohen's κ 0.76, 95% CI [0.44,
+1.00]). Agreement on type is lower (κ 0.49, [0.20, 0.74]), mostly because one labeller adds a second
+supporting article where the other uses one. Of the 31 questions both call answerable, 27 (87%) share
+at least one gold chunk, and where they do, the same evidence sentence was chosen in 24 of 27 cases.
+All three answerability disagreements have their answer in a less obvious source, such as a
+department FAQ or the faculty's exam rules, which the second labeller did not find. A few
+disagreements are alternative valid sources. The same five-working-day bicycle rule appears in two
+articles of one directive, and an internship question is answered both by the department's rules and
+by the faculty's. Our metric credits only the gold chunk, so for such questions it can count a
+correct retrieval as a miss. The reported recall is in this sense a lower bound.
 
 **Example (dev).** "Derslere devam zorunluluğu yüzde kaç?" (What attendance rate do I need?) Gold
 chunk: undergraduate regulation, Article 23, page 5. Evidence: "Teorik derslerde en az %70, laboratuvar
@@ -365,6 +376,7 @@ because the reversal is itself a finding about how little 37 questions from one 
 ## 9 Limitations
 
 [To write. Notes so far: the dev set has one author. One person scored the generated answers.
+The gold label is the only credited source, although 3-4 of 40 audited questions have another valid one.
 Agreement is measured on 40 questions. 43 articles exceed e5's input. The generation step tends to answer
 unanswerable questions.]
 

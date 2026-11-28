@@ -1205,3 +1205,52 @@ sayıldı: kaçan 44 sorunun 9'unda altın madde 512 tokenı aşıyor
 (yatay-gecis/m4, yaz-ogretimi/m11, erasmus/m6, staj-muhendislik/m9). 3'ünde
 kanıt cümlesi sınırın ötesinde (q116, q137, q139), model onu hiç görmüyor.
 
+## 22. Etiket uyumu: 40 soru (2026-11-28, K-026)
+
+**Ne.** K-026'nın örneklemi: Veysel, Muhammed'in 20 test sorusunu, Muhammed
+Veysel'in 20 sorusunu altın etiketi görmeden etiketledi (Soru Defteri).
+`scripts/uyum.py`. İkisi de 28 Kasım'da geldi, 40/40 soru eşleşti (Veysel
+numara yazmadı, metinden). Karşılaştırma dondurulmuş test setiyle.
+
+**Sonuç.** `results/uyum.md`.
+
+| | değer |
+|---|---|
+| cevaplanabilirlik, Cohen's κ | 0.76 [0.44, 1.00], ham uyum 37/40 |
+| soru türü (tek / çok / cevapsız), κ | 0.49 [0.20, 0.74], ham uyum 30/40 |
+| ikisinin de cevaplı dediği | 31 |
+| aynı madde kümesi | 20/31 (%65) |
+| en az bir ortak madde | 27/31 (%87) |
+| en az bir ortak belge | 28/31 (%90) |
+| ortak maddede aynı kanıt cümlesi | 24/27 (%89) |
+
+**Uyuşmazlıkların türleri.**
+- Cevaplanabilirlik (3): q105, q140, q161. Üçünde de cevap kenarda kalan bir
+  belgede (İktisat yatay geçiş SSS'i, Bilişim Politikaları Yönergesi,
+  Mühendislik sınav uygulama esasları). İkinci etiketçi bulamadı, cevapsız
+  dedi. q105'in altını içeri alırken Claude değiştirmişti (Muhammed
+  cevapsız işaretlemişti, olcumler §14), Veysel Muhammed'in ilk kararıyla
+  aynı.
+- Tek mi çok mu (6): q109, q133, q137, q139, q145, q179. Biri ikinci bir
+  destekleyici madde ekliyor ya da çıkarıyor. Ana madde ortak.
+- Başka ama geçerli kaynak (3): q144 (bölümün staj esasları "üniversitede
+  staj yapılamaz", fakültenin yönergesi "GTÜ hariç bir yükseköğretim
+  kurumunda"), q149 (takvimin tarih satırı ile yönetmeliğin "ekleme-bırakma
+  süresi bitimine kadar" kuralı), q153 (aynı cümle bisiklet yönergesinin iki
+  maddesinde de geçiyor, m9 ve m21).
+- Cevabı vermeyen kaynak (1): q170, ikinci etiketçi takvim yerine
+  yönetmeliğin genel takvim maddesini gösterdi, tarih yok.
+- Aynı madde, başka cümle (3): q125, q139, q143. q143'te iki cümle aynı
+  kuralın iki yüzü (BB ve üstü muaf, BB'nin altı muaf değil).
+
+**Ne anlama geliyor.** Cevabın olup olmadığında iki kişi büyük ölçüde
+anlaşıyor (37/40). Ayrıştıkları yerde cevap az bilinen bir belgede; altın
+etiket ancak o belgeyi bulan kişinin etiketi. Ortak cevaplı sorularda
+%87'sinde en az bir madde ortak. Altının tek doğru kaynak olmadığı 3-4
+soru var: ölçüt (R@k) bu sorularda doğru bir getirmeyi kaçırmış sayabilir,
+yani sayılar sistemin aleyhine bir alt sınır.
+
+**Ne anlama gelmiyor.** 40 soru, aralıklar geniş. Altın tek bir kişinin ham
+etiketi değil (§14'teki düzeltmeler). Etiketçiler ekip üyesi, ayrıca
+eğitim almadı.
+
