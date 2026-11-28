@@ -19,6 +19,11 @@ final raporu hazır: [docs/raporlar/final.md](docs/raporlar/final.md), IEEE
 biçiminde PDF [docs/raporlar/ieee/final.pdf](docs/raporlar/ieee/final.pdf).
 Kim ne yaptı raporun Ek B'sinde.
 
+**Çevrimiçi demo:** [huggingface.co/spaces/byomer1021/mevzuat-rag](https://huggingface.co/spaces/byomer1021/mevzuat-rag).
+Arama e5 ile canlı. Dil modeli orada çalışmıyor: 51 geliştirme sorusunun
+cevabını Qwen3-8B önceden üretti (K-027), başka sorulara maddeler ve sayfaları
+gelir. Paket `scripts/space_paketle.py` ile kurulur, Dockerfile `space/` altında.
+
 Buradaki her sayının kaynağı [docs/olcumler.md](docs/olcumler.md).
 Ölçülmemiş sayı yazılmaz.
 
@@ -200,6 +205,7 @@ scripts/
   kor_puanlama.py    cevapları model ve düzen adı gizli, karışık sırada Excel'de puanlatır
   demo_dizin.py      demonun e5 dizinini önceden kurar
   demo_arama.py      demonun kaynak seçimi: doğru madde modele ne sıklıkla gidiyor (dev)
+  space_paketle.py   Hugging Face Space paketi (build/space/), çevrimiçi demo
   soru_defteri_veri.py  Soru Defteri sayfasının parça verisi
   oneri_docx.py      docs/oneri.md'yi dersin öneri formuna (docx) yazar
   ortam_kontrol.py   ortam ve GPU ölçümü (olcumler §1)
