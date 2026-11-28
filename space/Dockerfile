@@ -25,6 +25,8 @@ ENV HF_HUB_OFFLINE=1 \
     STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
 
 COPY --chown=user . .
+# e5 vektörleri: Hub .cache/ altına dosya kabul etmiyor, demo orada arıyor
+RUN mkdir -p .cache && mv gomme .cache/gomme
 EXPOSE 8501
 # Dosya izleyici kapalı: transformers'ın tembel modüllerini tarayıp torchvision arıyor
 CMD ["streamlit", "run", "app/demo.py", "--server.port=8501", "--server.address=0.0.0.0", "--server.headless=true", "--server.fileWatcherType=none"]

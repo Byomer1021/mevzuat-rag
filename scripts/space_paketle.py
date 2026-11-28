@@ -49,9 +49,11 @@ def main():
     for d in DOSYALAR:
         (HEDEF / d).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(KOK / d, HEDEF / d)
+    # Hub repoda .cache/ altına dosya kabul etmiyor: gomme/'ye konur, Dockerfile
+    # imajda demonun beklediği .cache/gomme/'ye taşır.
     v = vektor_dosyasi()
-    (HEDEF / ".cache" / "gomme").mkdir(parents=True)
-    shutil.copy2(v, HEDEF / ".cache" / "gomme" / v.name)
+    (HEDEF / "gomme").mkdir(parents=True)
+    shutil.copy2(v, HEDEF / "gomme" / v.name)
     for f in (KOK / "space").iterdir():
         shutil.copy2(f, HEDEF / f.name)
     toplam = sum(f.stat().st_size for f in HEDEF.rglob("*") if f.is_file())
