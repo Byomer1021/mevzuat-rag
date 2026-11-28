@@ -55,6 +55,17 @@ def _tablo(tanim: str) -> dict[str, str]:
     return yukle(yollar, KOK)
 
 
+def sorular(tanim: str | None = None) -> list[str]:
+    """Cevabı önceden üretilmiş soruların metni, paketteki sırayla, tekrarsız."""
+    tanim = tanim if tanim is not None else os.environ.get("DEMO_CEVAPLAR", "")
+    liste: list[str] = []
+    for p in (s for s in tanim.split(os.pathsep) if s.strip()):
+        cy = Path(p) if Path(p).is_absolute() else KOK / p
+        cevapli = {c["id"] for c in _jsonl(cy) if "_ust" not in c}
+        liste += [s["soru"] for s in _jsonl(paket_yolu(cy, KOK)) if s["id"] in cevapli]
+    return list(dict.fromkeys(liste))
+
+
 def uret(mesajlar: list[dict]) -> str:
     """Demo üreticisi (demo.Uretici): istemin önceden üretilmiş cevabı."""
     tanim = os.environ.get("DEMO_CEVAPLAR", "")

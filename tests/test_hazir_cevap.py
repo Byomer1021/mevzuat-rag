@@ -44,6 +44,16 @@ def test_uret_bulunmayan_istemde_sabit_not(kok, monkeypatch):
     hazir_cevap._tablo.cache_clear()
 
 
+def test_sorular_yalniz_cevaplilar_sirayla(tmp_path, monkeypatch):
+    yaz(tmp_path / "results/istem/p.jsonl", [{"id": "q2", "soru": "büt?", "mesajlar": M2},
+                                             {"id": "q1", "soru": "devam?", "mesajlar": M1},
+                                             {"id": "q3", "soru": "harç?", "mesajlar": M1}])
+    yaz(tmp_path / "results/cevap/ham/p__Model.jsonl",
+        [{"_ust": {}}, {"id": "q1", "cevap": "a"}, {"id": "q2", "cevap": "b"}])
+    monkeypatch.setattr(hazir_cevap, "KOK", tmp_path)
+    assert hazir_cevap.sorular("results/cevap/ham/p__Model.jsonl") == ["büt?", "devam?"]
+
+
 def test_uret_tanimsiz_ortam(monkeypatch):
     monkeypatch.delenv("DEMO_CEVAPLAR", raising=False)
     with pytest.raises(RuntimeError):

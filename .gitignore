@@ -27,3 +27,6 @@ indexes/
 Thumbs.db
 desktop.ini
 results/tarama/web_metinleri*.jsonl
+
+# Hugging Face Space paketi (scripts/space_paketle.py)
+build/

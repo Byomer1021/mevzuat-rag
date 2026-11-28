@@ -32,9 +32,21 @@ from mevzuat_rag.uretim import kunye
 
 ARAMA = os.environ.get("DEMO_ARAMA", "e5")
 CIHAZ = os.environ.get("DEMO_CIHAZ", "cpu")
-ORNEKLER = ["Derslere devam zorunluluğu yüzde kaç?",
-            "Kaç dönem kayıt dondurabilirim?",
-            "Tek ders sınavına kimler girebilir?"]
+# Önceden üretilmiş cevaplarla mı çalışıyor (K-027, çevrimiçi demo)?
+HAZIR_MOD = os.environ.get("DEMO_URETICI") == "mevzuat_rag.hazir_cevap:uret"
+if HAZIR_MOD:
+    from mevzuat_rag.hazir_cevap import YOK, sorular
+    HAZIR = sorular()
+    # Örnek düğmeleri cevabı hazır sorulardan: başka soruya cevap gelmez
+    ORNEKLER = ["Erasmus hibesi nasıl ödenir",
+                "notuma nasıl itiraz ederim",
+                "diplomamı kaybettim yenisini alabilir miyim"]
+    ORNEKLER = [o for o in ORNEKLER if o in HAZIR] or HAZIR[:3]
+else:
+    YOK, HAZIR = None, []
+    ORNEKLER = ["Derslere devam zorunluluğu yüzde kaç?",
+                "Kaç dönem kayıt dondurabilirim?",
+                "Tek ders sınavına kimler girebilir?"]
 
 st.set_page_config(page_title="GTÜ Mevzuat Asistanı", layout="centered")
 
@@ -73,15 +85,30 @@ with st.sidebar:
     if bt.surum:
         st.caption(f"Bilgi tabanı {bt.surum['bilgi_tabani_surumu']} · "
                    f"parçalar {bt.surum['parca_surumu']}")
-    st.caption("Dil modeli: " + ("bağlı" if uret else "bağlı değil, yalnız arama"))
+    if HAZIR_MOD:
+        st.caption(f"Dil modeli: çalışmıyor, {len(HAZIR)} soruya önceden üretilmiş cevap (Qwen3-8B). "
+                   "Kaynak sayısı değişirse istem değişir, hazır cevap bulunmaz.")
+    else:
+        st.caption("Dil modeli: " + ("bağlı" if uret else "bağlı değil, yalnız arama"))
 
 st.title("GTÜ Mevzuat Asistanı")
 st.caption("Lisans yönetmelikleri, yönergeler ve birim sayfaları üzerinden. "
            "Her cevap dayandığı madde ve sayfayla gelir.")
 st.info(UYARI)
+if HAZIR_MOD:
+    st.caption(f"Bu demoda dil modeli çalışmıyor. Aşağıdaki listedeki {len(HAZIR)} sorunun "
+               "cevabı Qwen3-8B ile önceden üretildi. Bu cevaplar tek tek denetlenmedi, "
+               "bazıları yanlış. Başka sorularda arama yine canlı çalışır, cevap yerine "
+               "ilgili maddeler ve sayfaları gelir.")
 
 for sutun, ornek in zip(st.columns(len(ORNEKLER)), ORNEKLER, strict=True):
     sutun.button(ornek, on_click=sor, args=(ornek,), width="stretch")
+
+if HAZIR_MOD:
+    with st.expander(f"Cevabı önceden üretilmiş {len(HAZIR)} soru"):
+        secilen = st.selectbox("Soru", HAZIR, index=None, placeholder="Bir soru seçin",
+                               label_visibility="collapsed")
+        st.button("Bu soruyu sor", on_click=sor, args=(secilen,), disabled=secilen is None)
 
 with st.form("sor"):
     st.text_input("Sorun", key="soru", placeholder="ör. Kaç dönem kayıt dondurabilirim?")
@@ -94,6 +121,9 @@ if sorulan:
     ayr = s["ayrisim"]
     if s["cevap"] is None:
         st.info("Dil modeli henüz bağlı değil. Cevap aşağıdaki kaynaklardan üretilecek.")
+    elif s["cevap"] == YOK:
+        st.info(YOK)
+        ayr = None  # sabit not bir cevap değil: atıf yok uyarısı ve "kullanıldı" etiketi çıkmasın
     elif ayr["bilmiyorum"]:
         st.warning(s["cevap"])
     else:
