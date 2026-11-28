@@ -1,10 +1,10 @@
 <!--
-Final rapor taslağı (teslim 17 Aralık). Durum:
-- Yazıldı, okunacak: Abstract, 3 Data, 4 Method, 5 Experimental setup, 6 Results, 7 Error analysis,
-  8 Ablation. Son koşu 28 Kasım'da yapıldı (olcumler §21, results/sonuc.md).
-- Kalan: 1 Introduction, 2 Related work (Ömer Can), 9 Limitations, ekler. Uyum sonucu 3.3'te (olcumler §22).
-- Ömer Can: 1 Introduction, 2 Related work (araştırma lideri bölümü dahil).
-- Kayıtlar: sayıların hepsi docs/olcumler.md ve docs/kararlar.md'de, bölüm numaraları yorumlarda.
+Final rapor taslağı (teslim 17 Aralık). Bütün bölümler Claude tarafından taslak olarak yazıldı.
+- Ömer Can okuyacak, kendi sesine çevirecek.
+- Ek B (kim ne yaptı): Ahmet Eren'in satırı boş, ekip doldurur. Gerçekte yapılan iş yazılmalı.
+- Ek C (AI araçları): dürüst taslak. Rubrik AI kullanımının beyanını istiyor, ekip onaylamalı.
+- Biçim (LaTeX, Word, PDF) hocaya sorulacak.
+- Sayıların hepsi docs/olcumler.md ve docs/kararlar.md'de.
 -->
 
 # Article or Window? Chunking Turkish University Regulations for Retrieval
@@ -26,13 +26,73 @@ the dense gain halves.
 
 ## 1 Introduction
 
-[Ömer Can. Problem, why chunk boundaries matter for regulations, the research question and its "no"
-result, contributions C1 to C3.]
+Students at Gebze Technical University (GTÜ) answer most of their administrative questions by reading
+regulations. How many credits may I take? When can I freeze my registration? Can I sit the make-up
+exam after failing for absence? The rules are public, but they are spread over more than a hundred
+PDFs, directives and FAQ pages, and the answer to a short question is often one sentence inside one
+article. A retrieval-augmented generation (RAG) system can find that sentence and show it with its
+source. Before it can search, though, it has to cut the documents into chunks.
+
+The default in most RAG pipelines is a fixed-length window. Regulations seem to offer something better.
+Turkish regulations are divided into numbered articles (MADDE), and an article usually states one rule.
+Cutting at article boundaries should keep a rule in one piece. Whether this helps retrieval is not
+obvious. Articles range from one sentence to several pages, and long ones exceed the input limit of
+common embedding models. In the closest measurement we know of, on 907 Turkish laws, whole articles
+lost to fixed windows with a dense retriever (agirgol, 2026). Its queries, however, were
+cross-references between laws, not questions a student would ask.
+
+We therefore ask a narrow question. On hand-written student questions about GTÜ's regulations, does
+cutting the text at article boundaries retrieve the sentence that answers the question more often than
+fixed-length chunks of the same count? We answer it separately for a lexical retriever (BM25) and a
+dense one (multilingual-e5-base). The answer is "no" for a retriever if the 95% paired-bootstrap
+interval of the difference contains zero. Everything except the chunk boundaries is held fixed. The two
+indexes have the same number of chunks, the same documents and the same document-title prefix.
+Retrieval is scored on the verbatim answer sentence, so both conditions are measured on the same
+characters. The comparison ran once, on a test set frozen in advance.
+
+Our contributions are:
+
+- A controlled comparison of article and window chunking on Turkish university regulations. Articles
+  win with both retrievers, by 10.4 points of evidence Recall@5 with BM25 and 18.9 points with e5. This
+  supports our first claim (C1) and refutes the second (C2), which expected no difference with BM25.
+- An ablation showing that the gain survives removing the document title (claim C3 holds), and an
+  analysis showing that much of the gain comes from windows cutting the answer sentence in two.
+- A versioned knowledge base of 114 GTÜ sources and 201 hand-written questions (51 dev, 150 test).
+  Every answerable question carries its verbatim evidence, and the labelling agreement is measured.
 
 ## 2 Related work
 
-[Ömer Can. Eight references from the Project Card, each with how we differ. Includes the research lead
-section: two recent papers and the ablation.]
+**Retrieval-augmented generation.** Lewis et al. (2020) introduced RAG, which conditions a generator on
+passages found by a dense retriever. Our system follows this pattern, and our question concerns one
+design choice inside it: where the passages begin and end. We use two standard retrievers without
+changes. BM25 (Robertson and Zaragoza, 2009) is the lexical baseline. multilingual-e5-base (Wang et al.,
+2024) is a dense model trained on a billion multilingual text pairs. Its 512-token input cuts 43 of our
+914 articles, a handicap of article chunks that we report.
+
+**Chunking.** Qu et al. (2025) compare semantic chunking, which uses an embedding model to split documents
+into semantically coherent segments, with fixed-size chunking. They find that its cost is not justified by consistent
+gains. Their boundaries are detected by a model. Ours are declared by the document, so they cost
+nothing to find. Jimeno Yepes et al. (2024) chunk financial reports by structural element type and
+report better RAG results without tuning a chunk size. We study a structural unit in another genre and
+compare it with windows of the same number of chunks, so that structure is not confounded with chunk
+size.
+
+**Legal retrieval.** LegalBench-RAG (Pipitone and Houir Alami, 2024) evaluates the retrieval step of
+legal RAG on minimal text snippets located in the source documents, rather than on document IDs or
+large chunks. Our evidence labels apply the same idea to Turkish regulations and student questions.
+Reuter et al. (2025) name a failure they call Document-Level Retrieval Mismatch, in which the retriever
+takes text from the wrong document, and reduce it by adding a document summary to every chunk. They
+vary the context attached to a chunk. We hold it fixed, with the document title on every chunk in both
+conditions, and our ablation asks whether articles still win once the title is removed. They do.
+
+The closest work is a public study of 907 Turkish laws with 5,010 queries derived from the laws'
+cross-references (agirgol, 2026). It is a repository, not a paper. With e5-small, whole articles found
+fewer gold passages than 400-token windows (570 against 669). Cutting at paragraphs and adding the
+law's name gave the best result (694), and the name was the largest single effect. Our setting differs
+in the queries, which are student questions, and in the documents, which are university regulations
+rather than laws. The two studies agree that naming the document matters. They disagree on whole
+articles. One possible reason is visible in our split analysis: a question that asks about a single
+rule loses most when a window cuts that rule in half.
 
 ## 3 Data
 
@@ -375,10 +435,34 @@ because the reversal is itself a finding about how little 37 questions from one 
 
 ## 9 Limitations
 
-[To write. Notes so far: the dev set has one author. One person scored the generated answers.
-The gold label is the only credited source, although 3-4 of 40 audited questions have another valid one.
-Agreement is measured on 40 questions. 43 articles exceed e5's input. The generation step tends to answer
-unanswerable questions.]
+**Scope.** The comparison rests on one test set and 106 compared questions. They come from 28 of the 49
+article-structured documents, and 44 of them involve the undergraduate regulation. Institutions whose
+regulations have longer articles, or questions of another kind, may behave differently.
+
+**Windows without overlap.** Our windows do not overlap, so that both conditions have the same number of
+chunks. Many systems use overlapping windows, which would split fewer answer sentences, the source of
+much of the gain. We did not test them.
+
+**Retrievers.** We used two retrievers and changed nothing about them. A Turkish-specific embedder, a
+model with a longer input, or a reranker could narrow or widen the difference.
+
+**One credited source.** The metric credits only the labelled gold chunk. The agreement study found
+another valid source for about three to four of 40 questions, so the reported recall is a lower bound
+for both conditions.
+
+**Dev set and claims.** The dev set had one author and 37 compared questions. Two of the predictions we
+wrote from it (C2 and C3) were reversed on the test set. Nothing was tuned on the test set, but the
+claims themselves were shaped by dev observations.
+
+**Test set construction.** Some question topics came from a brainstorming list, and reference answers
+were corrected during review (section 3.3). Reference answers do not enter the retrieval metric.
+
+**Answer generation.** The language model was evaluated on the dev set only, by one scorer who also
+wrote the questions (appendix A). The chosen model answers most questions that have no answer in the
+knowledge base. The demo shows answers generated in advance and cannot answer new questions.
+
+**Freshness.** The knowledge base was frozen on 7 November 2026. Web pages were not crawled again, and
+regulations change.
 
 ## References
 
@@ -412,8 +496,38 @@ Text Embeddings: A Technical Report. arXiv:2402.05672.
 
 ## Appendix
 
-**A. Answer generation (dev).** [Pilot of Qwen3-4B and Qwen3-8B, blind manual scoring of 153 answers.]
+**A. Answer generation (dev).** The system's language model was chosen on the dev set. We generated
+answers for all 51 dev questions with Qwen3-4B-Instruct-2507 (16-bit) and Qwen3-8B (4-bit) on a free
+Colab T4, from the sources the demo would retrieve, and scored 153 answers by hand. Answers from the
+different models and settings were mixed in one table with the model names hidden. A correct answer
+scored 1, a partial one 0.5 and a wrong one 0.
 
-**B. Who did what.** [To write.]
+| | 4B, 3 + 2 sources | 4B, 5 + 2 sources | 8B, 3 + 2 sources |
+|---|---|---|---|
+| score, 43 answerable questions | 0.535 [0.419, 0.651] | 0.581 [0.453, 0.709] | 0.686 [0.558, 0.802] |
+| fully correct | 16 | 20 | 25 |
+| fully correct when the evidence was among the sources | 10 / 20 | 15 / 25 | 17 / 20 |
+| "I don't know" on the 8 unanswerable questions | 5 | 4 | 2 |
 
-**C. AI tools.** [To write.]
+*Table 8. Manual scoring of generated answers on the dev set. "3 + 2" means three document chunks and
+two web chunks.*
+
+Qwen3-8B was more accurate on answerable questions (+0.151 [+0.035, +0.267] over the 4B model in the
+same setting). The smaller model declined more often, both when it should and when it should not.
+The demo uses Qwen3-8B with five document chunks and two web chunks. That combination was generated but
+not scored.
+
+**B. Who did what.** [DRAFT, to be confirmed by the team.]
+
+- Ömer Can Atlı: knowledge base and preprocessing, chunking, the experiment pipeline, the demo, the dev
+  set (51 questions) and 14 test questions, scoring of the generated answers.
+- Muhammed Korkmaz: 86 test questions, 20 second labels for the agreement study.
+- Veysel Cemaloğlu: 50 test questions, 20 second labels for the agreement study.
+- Ahmet Eren İncir: [to be filled in by the team].
+
+**C. AI tools.** [DRAFT, to be confirmed by the team.] We used Claude (Anthropic) through Claude Code
+throughout the project. It wrote and tested most of the code under the team's direction, ran the
+measurements, drafted the text of this report, and checked the test set's reference answers against
+their evidence sentences, correcting 49 of them. A language model was also used to brainstorm some
+question topics. Team members wrote every question, chose every evidence sentence, scored the generated
+answers and supplied the second labels for the agreement study.
