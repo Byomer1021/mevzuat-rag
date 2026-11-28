@@ -3,7 +3,8 @@ Final rapor taslağı (teslim 17 Aralık). Bütün bölümler Claude tarafından
 - Ömer Can okuyacak, kendi sesine çevirecek.
 - Ek B (kim ne yaptı): Ahmet Eren'in satırı boş, ekip doldurur. Gerçekte yapılan iş yazılmalı.
 - Ek C (AI araçları): dürüst taslak. Rubrik AI kullanımının beyanını istiyor, ekip onaylamalı.
-- Biçim (LaTeX, Word, PDF) hocaya sorulacak.
+- Biçim: IEEE PDF (geçen yıl hoca böyle istemiş). LaTeX karşılığı raporlar/ieee/final.tex, bu dosyayla
+  birlikte güncel tutulmalı.
 - Sayıların hepsi docs/olcumler.md ve docs/kararlar.md'de.
 -->
 
@@ -252,7 +253,7 @@ five best document chunks and the two best web chunks, and asks it to answer onl
 sources, cite them, and say it does not know when they do not contain the answer. The model is
 Qwen3-8B in 4-bit on a free Colab T4. Answers for the demo questions are generated in advance and
 matched to the live retrieval by the hash of the prompt. Answer generation is not part of the research
-question and is evaluated on the dev set only (appendix [X]).
+question and is evaluated on the dev set only (appendix A).
 
 ### 4.4 Compute
 
