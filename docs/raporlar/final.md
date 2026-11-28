@@ -526,9 +526,10 @@ not scored.
 - Veysel Cemaloğlu: 50 test questions, 20 second labels for the agreement study.
 - Ahmet Eren İncir: [to be filled in by the team].
 
-**C. AI tools.** [DRAFT, to be confirmed by the team.] We used Claude (Anthropic) through Claude Code
-throughout the project. It wrote and tested most of the code under the team's direction, ran the
-measurements, drafted the text of this report, and checked the test set's reference answers against
-their evidence sentences, correcting 49 of them. A language model was also used to brainstorm some
-question topics. Team members wrote every question, chose every evidence sentence, scored the generated
-answers and supplied the second labels for the agreement study.
+**C. AI tools.** [DRAFT, to be confirmed by the team.] 
+We used Claude (Anthropic) through Claude Code as a coding and writing assistant. Under the team's
+direction it wrote and tested code, ran the measurements the team designed, checked the test set's
+reference answers against the regulations and corrected some of them, and drafted the text of this
+report. Language models were also used to suggest some question topics. Team members wrote every
+question, chose every evidence sentence, scored the generated answers and supplied the second labels
+for the agreement study.
