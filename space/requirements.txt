@@ -5,3 +5,5 @@ streamlit==1.66.0
 numpy==2.5.4
 rank-bm25==0.2.2
 snowballstemmer==3.1.1
+# mevzuat_rag/__init__.py .env'i okur
+python-dotenv==1.2.4
