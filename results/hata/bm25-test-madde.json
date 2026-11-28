@@ -1,0 +1,1266 @@
+{
+ "kaynak": "results\\deney\\bm25-test.json",
+ "kosul": "madde",
+ "kume": "birincil",
+ "n": 106,
+ "sayim": {
+  "madde_disi": 42,
+  "dogru_belge": 13,
+  "baska_belge": 3,
+  "benzer_belge": 5,
+  "cok_kismi": 6
+ },
+ "hatalar": [
+  {
+   "id": "q053",
+   "soru": "Güz dönemi derslerini seçiyorum. En fazla kaç AKTS alabiliyorum?",
+   "dayanak": [
+    "lisans-yonetmelik/m16"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "ogretim-plani-malzeme/p43",
+   "ilk_belge": "Malzeme Bilimi ve Mühendisliği Öğretim Planı (20.09.2026)",
+   "ilk5": [
+    "ogretim-plani-malzeme/p43",
+    "intibak-malzeme/p12",
+    "ogretim-plani-bilgisayar/p54",
+    "ogretim-plani-mbg/p25",
+    "duzensiz-ogrenci-rehberi/p5"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q054",
+   "soru": "Birinci sınıfa yeni başladım. İlk dönem normal kredi sınırını aşıp üstten ders alabilir miyim?",
+   "dayanak": [
+    "lisans-yonetmelik/m16"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "intibak-elektronik/p108",
+   "ilk_belge": "Elektronik Mühendisliği Bölümü İntibak Kuralları",
+   "ilk5": [
+    "intibak-elektronik/p108",
+    "staj-sss-muhendislik/p29",
+    "ogretim-plani-bilgisayar/p50",
+    "ogretim-plani-iktisat/p2",
+    "hazirlik-ogrenci-el-kitabi/p60"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q055",
+   "soru": "Okula yeni kayıt oldum. Danışmanım ne zaman belli olur?",
+   "dayanak": [
+    "danismanlik/m5"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "staj-sss-harita/p49",
+   "ilk_belge": "Harita Mühendisliği Staj SSS",
+   "ilk5": [
+    "staj-sss-harita/p49",
+    "staj-sss-muhendislik/p57",
+    "staj-sss-harita/p48",
+    "staj-sss-muhendislik/p56",
+    "staj-sss-harita/p45"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q056",
+   "soru": "Bir dersin ön koşulunu sağlamıyorum ama sistemden seçebiliyorum. Yine de alabilir miyim?",
+   "dayanak": [
+    "lisans-yonetmelik/m15"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "staj-sss-muhendislik/p22",
+   "ilk_belge": "Staj Sıkça Sorulan Sorular (Biyomühendislik, Kimya Müh.)",
+   "ilk5": [
+    "staj-sss-muhendislik/p22",
+    "yo-0016/m13",
+    "yo-0083/p75",
+    "ogretim-plani-elektronik/p13",
+    "staj-sss-muhendislik/p29"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q057",
+   "soru": "Başka üniversiteden ders almak istiyorum. GTÜ'de kimlerden onay almam gerekiyor?",
+   "dayanak": [
+    "lisans-yonetmelik/m21"
+   ],
+   "kategori": "dogru_belge",
+   "ilk": "yo-0086/p42",
+   "ilk_belge": "Endüstri Mühendisliği Bölümü Staj Uygulama Esasları",
+   "ilk5": [
+    "yo-0086/p42",
+    "yo-0084/m8",
+    "lisans-yonetmelik/m34",
+    "staj-sss-harita/p8",
+    "staj-sss-muhendislik/p9"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q058",
+   "soru": "Dönem başladıktan sonra ders ekleyip çıkarmak için ne kadar zamanımız var?",
+   "dayanak": [
+    "lisans-yonetmelik/m17"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "staj-defteri-endustri-yonetim/p17",
+   "ilk_belge": "Endüstri Müh. Yönetim Stajı Defteri Rehberi",
+   "ilk5": [
+    "staj-defteri-endustri-yonetim/p17",
+    "staj-sss-muhendislik/p8",
+    "staj-sss-harita/p7",
+    "yatay-gecis-sss-iktisat/p15",
+    "staj-sss-muhendislik/p6"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q064",
+   "soru": "Lab ve uygulama derslerinde finale girebilmek için devam oranı kaç olmalı?",
+   "dayanak": [
+    "lisans-yonetmelik/m23"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "yo-0016/m13",
+   "ilk_belge": "Mimari Tasarım Dersleri Uygulama Esasları",
+   "ilk5": [
+    "yo-0016/m13",
+    "staj-sss-muhendislik/p140",
+    "staj-sss-harita/p47",
+    "azami-sure/m13",
+    "staj-sss-muhendislik/p55"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q065",
+   "soru": "Devamsızlık sınırını aştım. Yine de finale girebilir miyim?",
+   "dayanak": [
+    "lisans-yonetmelik/m25"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "hazirlik-ogrenci-el-kitabi/p60",
+   "ilk_belge": "Yabancı Diller Bölümü Öğrenci El Kitabı (2026-2027)",
+   "ilk5": [
+    "hazirlik-ogrenci-el-kitabi/p60",
+    "hazirlik-ogrenci-el-kitabi/p58",
+    "hazirlik-ogrenci-el-kitabi/p56",
+    "hazirlik-ogrenci-el-kitabi/p61",
+    "staj-sss-muhendislik/p175"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q066",
+   "soru": "Hazırlıkta bir kurdaki derslerin yüzde kaçına girmek zorundayız?",
+   "dayanak": [
+    "hazirlik/m9"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "staj-defteri-bilgisayar/p13",
+   "ilk_belge": "Bilgisayar Müh. Staj Defteri Nasıl Doldurulur",
+   "ilk5": [
+    "staj-defteri-bilgisayar/p13",
+    "sinav-uygulama-esaslari-muhendislik/p5",
+    "hazirlik-ogrenci-el-kitabi/p67",
+    "yo-0039/m41",
+    "duzensiz-ogrenci-rehberi/p10"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q067",
+   "soru": "Hazırlıkta bu kur devamsızlık hakkımın hepsini kullanmadım. Kalan hakkım sonraki kura geçiyor mu?",
+   "dayanak": [
+    "hazirlik/m9"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "hazirlik-ogrenci-el-kitabi/p55",
+   "ilk_belge": "Yabancı Diller Bölümü Öğrenci El Kitabı (2026-2027)",
+   "ilk5": [
+    "hazirlik-ogrenci-el-kitabi/p55",
+    "staj-sss-harita/p5",
+    "hazirlik-ogrenci-el-kitabi/p61",
+    "hazirlik-ogrenci-el-kitabi/p56",
+    "hazirlik-ogrenci-el-kitabi/p60"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q070",
+   "soru": "Resmî tatil gününde sınav koyabiliyorlar mı?",
+   "dayanak": [
+    "lisans-yonetmelik/m25"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "yo-0018/m7",
+   "ilk_belge": "Mimarlık Fakültesi Lisans Eğitimi Staj Yönergesi",
+   "ilk5": [
+    "yo-0018/m7",
+    "yo-0083/p6",
+    "mazeret-esaslari-muhendislik/p14",
+    "staj-sss-muhendislik/p138",
+    "yo-0081/m5"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q072",
+   "soru": "Devamsızlıktan NA aldığım dersin bütüne girebilir miyim?",
+   "dayanak": [
+    "lisans-yonetmelik/m25"
+   ],
+   "kategori": "dogru_belge",
+   "ilk": "endustriyel-uygulamalar/m9",
+   "ilk_belge": "Endüstriyel Uygulamalar Dersi Yönergesi",
+   "ilk5": [
+    "endustriyel-uygulamalar/m9",
+    "yo-0110/m9",
+    "yo-0086/p42",
+    "lisans-yonetmelik/m33",
+    "staj-sss-harita/p76"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q076",
+   "soru": "Ortalamaya bağlı kalmadan bir dersten direkt geçmek için en az hangi harf notunu almak gerekiyor?",
+   "dayanak": [
+    "lisans-yonetmelik/m27"
+   ],
+   "kategori": "baska_belge",
+   "ilk": "yo-0064/p39",
+   "ilk_belge": "Bilişim Politikaları Yönergesi",
+   "ilk5": [
+    "yo-0064/p39",
+    "yo-0110/m8",
+    "gtu110/m5",
+    "ogretim-plani-insaat/p16",
+    "endustriyel-uygulamalar/m8"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q077",
+   "soru": "Bir dersin notu VF görünüyor, ne demek bu?",
+   "dayanak": [
+    "lisans-yonetmelik/m26"
+   ],
+   "kategori": "dogru_belge",
+   "ilk": "staj-defteri-bilgisayar/p12",
+   "ilk_belge": "Bilgisayar Müh. Staj Defteri Nasıl Doldurulur",
+   "ilk5": [
+    "staj-defteri-bilgisayar/p12",
+    "lisans-yonetmelik/m32",
+    "intibak-harita/p52",
+    "intibak-harita/p57",
+    "staj-defteri-bilgisayar/p13"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q078",
+   "soru": "NA ile VF'nin farkı ne?",
+   "dayanak": [
+    "lisans-yonetmelik/m26"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "ogretim-plani-harita/p59",
+   "ilk_belge": "Harita Mühendisliği Öğretim Planı (20.09.2026)",
+   "ilk5": [
+    "ogretim-plani-harita/p59",
+    "ogretim-plani-harita/p64",
+    "ogretim-plani-harita/p61",
+    "intibak-harita/p50",
+    "intibak-harita/p57"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q079",
+   "soru": "Derse devam ettim ama FF ile kaldım. Tekrar alınca yine devam zorunluluğu var mı?",
+   "dayanak": [
+    "lisans-yonetmelik/m32"
+   ],
+   "kategori": "dogru_belge",
+   "ilk": "lisans-yonetmelik/m23",
+   "ilk_belge": "Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği",
+   "ilk5": [
+    "lisans-yonetmelik/m23",
+    "azami-sure/m13",
+    "lisans-yonetmelik/m25",
+    "hazirlik/m9",
+    "yo-0080/p17"
+   ],
+   "sira": 7
+  },
+  {
+   "id": "q081",
+   "soru": "Bir dersi tekrar aldığımda ortalamaya son notum mu giriyor, eski notum da hesaba katılıyor mu?",
+   "dayanak": [
+    "lisans-yonetmelik/m32"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "staj-sss-harita/p113",
+   "ilk_belge": "Harita Mühendisliği Staj SSS",
+   "ilk5": [
+    "staj-sss-harita/p113",
+    "staj-sss-harita/p15",
+    "staj-sss-muhendislik/p137",
+    "staj-sss-harita/p17",
+    "staj-sss-harita/p70"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q082",
+   "soru": "Kaldığım seçmeli ders artık müfredatta yok. Onun yerine hangi dersi almam gerekiyor?",
+   "dayanak": [
+    "lisans-yonetmelik/m32"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "ogretim-plani-elektronik/p48",
+   "ilk_belge": "Elektronik Mühendisliği Öğretim Planı (20.09.2026)",
+   "ilk5": [
+    "ogretim-plani-elektronik/p48",
+    "ogretim-plani-makine/p20",
+    "ogretim-plani-bilgisayar/p50",
+    "ogretim-plani-makine/p12",
+    "ogretim-plani-insaat/p29"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q083",
+   "soru": "Ders muafiyetim kabul edildi. Transkriptte o dersin notu ne olarak görünecek?",
+   "dayanak": [
+    "lisans-yonetmelik/m26"
+   ],
+   "kategori": "dogru_belge",
+   "ilk": "lisans-yonetmelik-2017-oncesi/m15",
+   "ilk_belge": "Lisans Eğitim ve Öğretim Yönetmeliği (2017 Öncesi Girişli Öğrenciler İçin)",
+   "ilk5": [
+    "lisans-yonetmelik-2017-oncesi/m15",
+    "lisans-yonetmelik/m27",
+    "yatay-gecis-sss-iktisat/p17",
+    "lisans-yonetmelik/m32",
+    "mazeret-esaslari-muhendislik/p12"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q085",
+   "soru": "Sınamalıyken bir dönemde en fazla kaç AKTS alabiliyorum?",
+   "dayanak": [
+    "lisans-yonetmelik/m31"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "yo-0082/p10",
+   "ilk_belge": "Harita Mühendisliği Bölümü Staj Uygulama Esasları",
+   "ilk5": [
+    "yo-0082/p10",
+    "staj-sss-harita/p5",
+    "staj-sss-muhendislik/p5",
+    "staj-sss-harita/p43",
+    "staj-sss-muhendislik/p51"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q089",
+   "soru": "Tek ders sınavında eski vize notum da hesaba katılıyor mu, sadece o sınavın notuna mı bakılıyor?",
+   "dayanak": [
+    "lisans-yonetmelik/m33"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "mazeret-esaslari-muhendislik/p13",
+   "ilk_belge": "Mazeretlerin Kabulü ve Mazeret Sınavlarının Yapılış Esasları",
+   "ilk5": [
+    "mazeret-esaslari-muhendislik/p13",
+    "staj-sss-harita/p70",
+    "staj-sss-muhendislik/p93",
+    "muafiyet-sinavi/m5",
+    "yo-0083/p79"
+   ],
+   "sira": 8
+  },
+  {
+   "id": "q095",
+   "soru": "Mezun oldum ama diplomam daha çıkmadı. Resmî bir yere vermek için diploma yerine hangi belgeyi alabilirim?",
+   "dayanak": [
+    "lisans-yonetmelik/m36"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "yo-0083/p75",
+   "ilk_belge": "Kimya Mühendisliği Bölümü Staj Uygulama Esasları",
+   "ilk5": [
+    "yo-0083/p75",
+    "staj-sss-muhendislik/p69",
+    "yatay-gecis/m4",
+    "yo-0006/m7",
+    "staj-sss-muhendislik/p8"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q096",
+   "soru": "ÇAP yapmak istiyorum, ortalamam en az kaç olmalı?",
+   "dayanak": [
+    "cift-anadal/m4"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "staj-sss-harita/p114",
+   "ilk_belge": "Harita Mühendisliği Staj SSS",
+   "ilk5": [
+    "staj-sss-harita/p114",
+    "staj-sss-harita/p97",
+    "staj-sss-muhendislik/p141",
+    "staj-sss-muhendislik/p121",
+    "staj-sss-harita/p47"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q097",
+   "soru": "ÇAP'a en erken ne zaman başvurabiliyorum? Başvurmak için geç kalmış sayılacağım bir dönem var mı?",
+   "dayanak": [
+    "cift-anadal/m4"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "staj-sss-muhendislik/p63",
+   "ilk_belge": "Staj Sıkça Sorulan Sorular (Biyomühendislik, Kimya Müh.)",
+   "ilk5": [
+    "staj-sss-muhendislik/p63",
+    "staj-sss-muhendislik/p8",
+    "staj-sss-harita/p45",
+    "staj-sss-muhendislik/p53",
+    "staj-sss-muhendislik/p141"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q099",
+   "soru": "ÇAP yaparken başka bir bölümde yandal da yapabilir miyim?",
+   "dayanak": [
+    "cift-anadal/m9"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "staj-sss-harita/p4",
+   "ilk_belge": "Harita Mühendisliği Staj SSS",
+   "ilk5": [
+    "staj-sss-harita/p4",
+    "staj-sss-muhendislik/p4",
+    "yo-0086/p42",
+    "yo-0006/m5",
+    "staj-sss-muhendislik/p22"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q100",
+   "soru": "ÇAP'tan mezun olmak için ÇAP ortalamamın kaç olması gerekiyor?",
+   "dayanak": [
+    "cift-anadal/m16"
+   ],
+   "kategori": "dogru_belge",
+   "ilk": "cift-anadal/m10",
+   "ilk_belge": "Çift Anadal Programı (ÇAP) Yönergesi",
+   "ilk5": [
+    "cift-anadal/m10",
+    "cift-anadal/m18",
+    "cift-anadal/m19",
+    "duzensiz-ogrenci-rehberi/p9",
+    "cift-anadal/m11"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q101",
+   "soru": "andal için ortalamam en az kaç olmalı?",
+   "dayanak": [
+    "yan-dal/m6"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "staj-sss-harita/p47",
+   "ilk_belge": "Harita Mühendisliği Staj SSS",
+   "ilk5": [
+    "staj-sss-harita/p47",
+    "staj-sss-muhendislik/p55",
+    "staj-sss-harita/p114",
+    "staj-sss-harita/p97",
+    "staj-sss-muhendislik/p141"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q102",
+   "soru": "Yandala başvurmak için en geç kaçıncı dönemde olmam lazım?",
+   "dayanak": [
+    "yan-dal/m4"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "staj-sss-harita/p28",
+   "ilk_belge": "Harita Mühendisliği Staj SSS",
+   "ilk5": [
+    "staj-sss-harita/p28",
+    "staj-sss-muhendislik/p36",
+    "yo-0079/p9",
+    "staj-sss-harita/p90",
+    "staj-sss-harita/p76"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q106",
+   "soru": "GTÜ içinde ortalamayla bölüm değiştirmek istiyorum. En erken hangi dönem başvurabilirim, en geç ne zamana kadar başvuru hakkım var?",
+   "dayanak": [
+    "yatay-gecis/m4"
+   ],
+   "kategori": "benzer_belge",
+   "ilk": "staj-sss-muhendislik/p8",
+   "ilk_belge": "Staj Sıkça Sorulan Sorular (Biyomühendislik, Kimya Müh.)",
+   "ilk5": [
+    "staj-sss-muhendislik/p8",
+    "staj-sss-harita/p90",
+    "staj-sss-muhendislik/p58",
+    "staj-sss-harita/p50",
+    "yatay-gecis-sss-iktisat/p17"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q107",
+   "soru": "Ortalamayla yatay geçiş yapmak için en az kaç ortalama lazım? GTÜ içinde bölüm değiştirmekle başka okuldan gelmek arasında fark var mı?",
+   "dayanak": [
+    "yatay-gecis/m4",
+    "yatay-gecis/m6"
+   ],
+   "kategori": "cok_kismi",
+   "ilk": "yatay-gecis/m6",
+   "ilk_belge": "Önlisans-Lisans Programları Yatay Geçiş Yönergesi",
+   "ilk5": [
+    "yatay-gecis/m6",
+    "yok-gecis-yonetmeligi/m11",
+    "yatay-gecis-sss-iktisat/p11",
+    "yatay-gecis/m5",
+    "staj-sss-muhendislik/p5"
+   ],
+   "sira": 8
+  },
+  {
+   "id": "q108",
+   "soru": "Yıllar önce başka okulda geçtiğim dersler var. Aradan zaman geçti diye bunları saydırmamda sorun olur mu?",
+   "dayanak": [
+    "muafiyet-intibak/m5"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "bitirme-iktisat/p14",
+   "ilk_belge": "İktisat İKT490 Bitirme Çalışması Dersi Genel Esasları (2026)",
+   "ilk5": [
+    "bitirme-iktisat/p14",
+    "duzensiz-ogrenci-rehberi/p7",
+    "staj-defteri-endustri-yonetim/p14",
+    "staj-sss-harita/p15",
+    "staj-sss-harita/p11"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q109",
+   "soru": "Muaf olduğum dersin notu ve kredisi transkripte nasıl yazılıyor?",
+   "dayanak": [
+    "lisans-yonetmelik/m26"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "muafiyet-sinavi/m6",
+   "ilk_belge": "Ön Lisans/Lisans Programları Ders Muafiyet Sınavı Uygulama Esasları",
+   "ilk5": [
+    "muafiyet-sinavi/m6",
+    "muafiyet-intibak/m6",
+    "ogretim-plani-elektronik/p21",
+    "intibak-elektronik/p130",
+    "intibak-elektronik/p139"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q110",
+   "soru": "Muafiyet başvurum için fakülte yönetim kurulu karar vermiş. Sonuç kaç iş günü içinde açıklanır?",
+   "dayanak": [
+    "muafiyet-intibak/m5"
+   ],
+   "kategori": "dogru_belge",
+   "ilk": "mazeret-esaslari-muhendislik/p12",
+   "ilk_belge": "Mazeretlerin Kabulü ve Mazeret Sınavlarının Yapılış Esasları",
+   "ilk5": [
+    "mazeret-esaslari-muhendislik/p12",
+    "yo-0028/m17",
+    "yo-0086/p12",
+    "staj-sss-harita/p80",
+    "muafiyet-intibak/m6"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q113",
+   "soru": "Ortalamam 2.50 ile 2.99 arasında. Yazın üstten kaç ders alabiliyorum?",
+   "dayanak": [
+    "yaz-ogretimi/m11"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "lisans-yonetmelik/m31",
+   "ilk_belge": "Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği",
+   "ilk5": [
+    "lisans-yonetmelik/m31",
+    "staj-sss-harita/p111",
+    "staj-sss-muhendislik/p135",
+    "lisans-yonetmelik/m16",
+    "staj-defteri-bilgisayar/p17"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q114",
+   "soru": "Sınamalı durumdayım. Yaz okulunda daha önce hiç almadığım bir dersi alabiliyor muyum?",
+   "dayanak": [
+    "yaz-ogretimi/m11"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "ogretim-plani-mbg/p17",
+   "ilk_belge": "Moleküler Biyoloji ve Genetik Öğretim Planı (2025)",
+   "ilk5": [
+    "ogretim-plani-mbg/p17",
+    "staj-sss-harita/p44",
+    "staj-sss-muhendislik/p52",
+    "ogretim-plani-mbg/p18",
+    "lisans-yonetmelik-2017-oncesi/m28"
+   ],
+   "sira": 6
+  },
+  {
+   "id": "q117",
+   "soru": "Hazırlıkta en fazla kaç dönem okuyabiliyoruz?",
+   "dayanak": [
+    "lisans-yonetmelik/m14"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "yo-0003/m4",
+   "ilk_belge": "Dereceye Giren Önlisans, Lisans Mezunlarının Tespitine İlişkin Yönerge",
+   "ilk5": [
+    "yo-0003/m4",
+    "staj-sss-muhendislik/p139",
+    "staj-sss-harita/p47",
+    "staj-sss-muhendislik/p55",
+    "yo-0083/p20"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q118",
+   "soru": "Hazırlığı iki yılda da geçemezsem ne oluyor?",
+   "dayanak": [
+    "lisans-yonetmelik/m5"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "yo-0083/p9",
+   "ilk_belge": "Kimya Mühendisliği Bölümü Staj Uygulama Esasları",
+   "ilk5": [
+    "yo-0083/p9",
+    "yo-0064/p40",
+    "duzensiz-ogrenci-rehberi/p5",
+    "staj-sss-muhendislik/p6",
+    "staj-bilgilendirme-harita/p6"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q119",
+   "soru": "Dört yıllık bölümü en fazla kaç yılda bitirmem gerekiyor?",
+   "dayanak": [
+    "lisans-yonetmelik/m14"
+   ],
+   "kategori": "baska_belge",
+   "ilk": "yo-0006/m3",
+   "ilk_belge": "Mezuniyet Belgesi İle Diploma ve Diploma Defterinin Düzenlenmesinde Uyulacak Esaslara İlişkin Yönerge",
+   "ilk5": [
+    "yo-0006/m3",
+    "duzensiz-ogrenci-rehberi/p13",
+    "yo-0117/m10",
+    "yo-0003/m4",
+    "af-7592-uygulama-ilkeleri/p21"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q121",
+   "soru": "Bütün derslerim bitti, sadece staj kaldı ama azami sürem de doldu. Stajı tamamlamak için kaç dönem daha veriliyor?",
+   "dayanak": [
+    "azami-sure/m14"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "yo-0083/p79",
+   "ilk_belge": "Kimya Mühendisliği Bölümü Staj Uygulama Esasları",
+   "ilk5": [
+    "yo-0083/p79",
+    "staj-sss-harita/p29",
+    "staj-sss-muhendislik/p37",
+    "staj-sss-harita/p43",
+    "staj-sss-muhendislik/p51"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q125",
+   "soru": "Üçüncü sınıftayım, ortalamam 1.85. Yaz okulunda hem not yükseltmek için ders alıp hem de üstten yeni ders alabilir miyim?",
+   "dayanak": [
+    "yaz-ogretimi/m11"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "staj-sss-harita/p3",
+   "ilk_belge": "Harita Mühendisliği Staj SSS",
+   "ilk5": [
+    "staj-sss-harita/p3",
+    "staj-sss-muhendislik/p3",
+    "staj-sss-harita/p27",
+    "staj-sss-muhendislik/p35",
+    "hazirlik-ogrenci-el-kitabi/p30"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q128",
+   "soru": "ÇAP'taki dersimle kendi bölümümdeki ders çakışıyor. Danışman onay verirse ikisini de alabilir miyim? Ne kadar çakışmaya izin veriliyor?",
+   "dayanak": [
+    "lisans-yonetmelik/m32"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "staj-sss-muhendislik/p17",
+   "ilk_belge": "Staj Sıkça Sorulan Sorular (Biyomühendislik, Kimya Müh.)",
+   "ilk5": [
+    "staj-sss-muhendislik/p17",
+    "staj-sss-harita/p14",
+    "yo-0086/p40",
+    "duzensiz-ogrenci-rehberi/p14",
+    "mezuniyet-sureci-rehberi/p5"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q129",
+   "soru": "Bir dersten devamsızlıktan kaldım, vizesine de girmemiştim. Mazeret sınavına ya da büte girme şansım var mı?",
+   "dayanak": [
+    "lisans-yonetmelik/m25"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "mazeret-esaslari-muhendislik/p13",
+   "ilk_belge": "Mazeretlerin Kabulü ve Mazeret Sınavlarının Yapılış Esasları",
+   "ilk5": [
+    "mazeret-esaslari-muhendislik/p13",
+    "hazirlik-ogrenci-el-kitabi/p76",
+    "azami-sure/m13",
+    "mazeret-esaslari-muhendislik/p11",
+    "hazirlik/m10"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q130",
+   "soru": "Kendi bölümüm bitti ama ÇAP derslerim devam ediyor. Ana bölümün diplomasını alabiliyor muyum? ÇAP'ı bitirmek için ne kadar sürem kalıyor?",
+   "dayanak": [
+    "cift-anadal/m17"
+   ],
+   "kategori": "dogru_belge",
+   "ilk": "cift-anadal/m11",
+   "ilk_belge": "Çift Anadal Programı (ÇAP) Yönergesi",
+   "ilk5": [
+    "cift-anadal/m11",
+    "cift-anadal/m19",
+    "cift-anadal/m6",
+    "cift-anadal/m18",
+    "cift-anadal/m12"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q131",
+   "soru": "Ortalamayla GTÜ içinde bölüm değiştirdim. Eski bölümde geçtiğim seçmelileri yeni bölümde nasıl saydırabilirim? O notlar ortalamaya giriyor mu?",
+   "dayanak": [
+    "yatay-gecis/m7"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "yo-0083/p77",
+   "ilk_belge": "Kimya Mühendisliği Bölümü Staj Uygulama Esasları",
+   "ilk5": [
+    "yo-0083/p77",
+    "bitirme-yazim-kilavuzu-kimya/p2",
+    "yaz-ogretimi/m14",
+    "bitirme-yazim-kilavuzu-kimya/p40",
+    "intibak-harita/p1"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q132",
+   "soru": "Azami sürem dolduğu için kaydım silinebilir ama stajım da duruyor. Stajı yapabilmek için ayrıca bir yere başvurmam gerekiyor mu?",
+   "dayanak": [
+    "azami-sure/m14"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "staj-sss-muhendislik/p3",
+   "ilk_belge": "Staj Sıkça Sorulan Sorular (Biyomühendislik, Kimya Müh.)",
+   "ilk5": [
+    "staj-sss-muhendislik/p3",
+    "staj-sss-harita/p3",
+    "lisans-yonetmelik/m16",
+    "staj-sss-harita/p136",
+    "staj-sss-muhendislik/p18"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q133",
+   "soru": "Güzden VF aldığım bir ders var ama baharda açılmıyor. Büte ya da D sınavına girebilir miyim, yoksa dersin tekrar açılmasını mı beklemem lazım?",
+   "dayanak": [
+    "lisans-yonetmelik/m25",
+    "lisans-yonetmelik/m32"
+   ],
+   "kategori": "dogru_belge",
+   "ilk": "yo-0086/p42",
+   "ilk_belge": "Endüstri Mühendisliği Bölümü Staj Uygulama Esasları",
+   "ilk5": [
+    "yo-0086/p42",
+    "hazirlik-ogrenci-el-kitabi/p76",
+    "staj-sss-harita/p4",
+    "staj-sss-muhendislik/p5",
+    "lisans-yonetmelik/m33"
+   ],
+   "sira": 10
+  },
+  {
+   "id": "q134",
+   "soru": "Mazeret sınavına girdim ama FF geldi. Büte de girebilir miyim, notum nasıl hesaplanır?",
+   "dayanak": [
+    "lisans-yonetmelik/m25"
+   ],
+   "kategori": "benzer_belge",
+   "ilk": "hazirlik-ogrenci-el-kitabi/p76",
+   "ilk_belge": "Yabancı Diller Bölümü Öğrenci El Kitabı (2026-2027)",
+   "ilk5": [
+    "hazirlik-ogrenci-el-kitabi/p76",
+    "mazeret-esaslari-muhendislik/p13",
+    "mazeret-esaslari-muhendislik/p11",
+    "hazirlik/m10",
+    "lisans-yonetmelik-2017-oncesi/m22"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q136",
+   "soru": "ÇAP'ı bitiremezsem geçtiğim dersleri saydırıp aynı bölümden yandal sertifikası alabilir miyim?",
+   "dayanak": [
+    "cift-anadal/m16",
+    "yan-dal/m24"
+   ],
+   "kategori": "benzer_belge",
+   "ilk": "yo-0006/m5",
+   "ilk_belge": "Mezuniyet Belgesi İle Diploma ve Diploma Defterinin Düzenlenmesinde Uyulacak Esaslara İlişkin Yönerge",
+   "ilk5": [
+    "yo-0006/m5",
+    "yok-gecis-yonetmeligi/m18",
+    "duzensiz-ogrenci-rehberi/p11",
+    "duzensiz-ogrenci-rehberi/p9",
+    "yo-0085/m9"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q137",
+   "soru": "Başka üniversitenin yaz okulundan ders alıp geçersem notum burada nasıl görünecek? Harf notu mu yazılıyor, muaf mı sayılıyorum? Ortalamamı etkiliyor mu?",
+   "dayanak": [
+    "yaz-ogretimi/m11",
+    "muafiyet-intibak/m9"
+   ],
+   "kategori": "benzer_belge",
+   "ilk": "yo-0086/p38",
+   "ilk_belge": "Endüstri Mühendisliği Bölümü Staj Uygulama Esasları",
+   "ilk5": [
+    "yo-0086/p38",
+    "muafiyet-sinavi/m6",
+    "staj-sss-muhendislik/p6",
+    "yo-0086/p7",
+    "staj-sss-harita/p17"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q139",
+   "soru": "Erasmusla bir dönem yurt dışına gidersem oradaki derslerin devam durumu nasıl sayılıyor? Bir de aldığım notlar GTÜ'deki harf notlarına nasıl çevriliyor?",
+   "dayanak": [
+    "erasmus/m6"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "staj-defteri-bilgisayar/p16",
+   "ilk_belge": "Bilgisayar Müh. Staj Defteri Nasıl Doldurulur",
+   "ilk5": [
+    "staj-defteri-bilgisayar/p16",
+    "staj-defteri-bilgisayar/p17",
+    "staj-sss-harita/p12",
+    "staj-sss-muhendislik/p18",
+    "staj-sss-muhendislik/p15"
+   ],
+   "sira": 8
+  },
+  {
+   "id": "q141",
+   "soru": "kütüphaneden aldığım kitabı unuttum 2 aydır bende duruyo, kayıp mı sayılıyo artık?",
+   "dayanak": [
+    "yo-0032/m7"
+   ],
+   "kategori": "dogru_belge",
+   "ilk": "yo-0086/p42",
+   "ilk_belge": "Endüstri Mühendisliği Bölümü Staj Uygulama Esasları",
+   "ilk5": [
+    "yo-0086/p42",
+    "hazirlik-ogrenci-el-kitabi/p102",
+    "yo-0039/m7",
+    "yo-0032/m10",
+    "yo-0032/m13"
+   ],
+   "sira": 6
+  },
+  {
+   "id": "q145",
+   "soru": "yaz okulunda ders alırken aynı yaz stajımı da yapabilir miyim?",
+   "dayanak": [
+    "staj-muhendislik/m9"
+   ],
+   "kategori": "benzer_belge",
+   "ilk": "staj-sss-muhendislik/p4",
+   "ilk_belge": "Staj Sıkça Sorulan Sorular (Biyomühendislik, Kimya Müh.)",
+   "ilk5": [
+    "staj-sss-muhendislik/p4",
+    "yo-0083/p74",
+    "staj-sss-harita/p4",
+    "staj-sss-harita/p3",
+    "staj-sss-harita/p5"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q150",
+   "soru": "5 senede mezun olursam yine de bölüm derecesine girebiliyo muyum?",
+   "dayanak": [
+    "yo-0003/m4"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "staj-bilgisayar/p5",
+   "ilk_belge": "Bilgisayar Mühendisliği Bölümü Staj Uygulama Esasları",
+   "ilk5": [
+    "staj-bilgisayar/p5",
+    "staj-sss-muhendislik/p175",
+    "hazirlik-ogrenci-el-kitabi/p28",
+    "proje-tabanli-degisim/p5",
+    "staj-sss-harita/p43"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q152",
+   "soru": "kampüste sigarayı nerde içebiliyoz, fakültenin önünde içsem sorun olur mu?",
+   "dayanak": [
+    "yo-0102/m7"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "hazirlik-ogrenci-el-kitabi/p99",
+   "ilk_belge": "Yabancı Diller Bölümü Öğrenci El Kitabı (2026-2027)",
+   "ilk5": [
+    "hazirlik-ogrenci-el-kitabi/p99",
+    "bitirme-iktisat/p13",
+    "staj-bilgisayar/p17",
+    "yo-0080/p16",
+    "staj-sss-muhendislik/p137"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q153",
+   "soru": "okulun bisikletlerinden birini alınca kaç gün kullanabiliyorum?",
+   "dayanak": [
+    "yo-0046/m9"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "staj-sss-harita/p111",
+   "ilk_belge": "Harita Mühendisliği Staj SSS",
+   "ilk5": [
+    "staj-sss-harita/p111",
+    "staj-sss-muhendislik/p135",
+    "kismi-zamanli/m8",
+    "yatay-gecis-sss-iktisat/p11",
+    "yo-0039/m31"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q154",
+   "soru": "spor salonunda antrenman arası protein bar falan yiyebilir miyim?",
+   "dayanak": [
+    "yo-0073/m17"
+   ],
+   "kategori": "dogru_belge",
+   "ilk": "sinav-uygulama-esaslari-muhendislik/p4",
+   "ilk_belge": "Mühendislik Fakültesi Sınav Uygulama Esasları",
+   "ilk5": [
+    "sinav-uygulama-esaslari-muhendislik/p4",
+    "yo-0073/m21",
+    "yo-0073/m6",
+    "sinav-uygulama-esaslari-muhendislik/p2",
+    "ogretim-plani-mbg/p37"
+   ],
+   "sira": 9
+  },
+  {
+   "id": "q156",
+   "soru": "ailem kocaelide oturuyo, okulun yurduna başvurabilir miyim?",
+   "dayanak": [
+    "yo-0039/m6"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "duzensiz-ogrenci-rehberi/p11",
+   "ilk_belge": "Düzensiz (Irregular) Öğrenci Rehberi",
+   "ilk5": [
+    "duzensiz-ogrenci-rehberi/p11",
+    "yan-dal/m5",
+    "yan-dal/m4",
+    "staj-sss-harita/p4",
+    "staj-sss-muhendislik/p4"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q159",
+   "soru": "bölüm temsilcisi olmak istiyorum, adaylığımı en geç ne zaman açıklamam lazım?",
+   "dayanak": [
+    "yo-0035/m7"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "staj-sss-muhendislik/p63",
+   "ilk_belge": "Staj Sıkça Sorulan Sorular (Biyomühendislik, Kimya Müh.)",
+   "ilk5": [
+    "staj-sss-muhendislik/p63",
+    "staj-sss-harita/p45",
+    "staj-sss-muhendislik/p53",
+    "staj-sss-harita/p5",
+    "staj-sss-muhendislik/p6"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q160",
+   "soru": "kasımda arkadaşlarla yeni bi kulüp açmak için başvursak onaylanır mı?",
+   "dayanak": [
+    "yo-0024/m9"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "hazirlik-ogrenci-el-kitabi/p89",
+   "ilk_belge": "Yabancı Diller Bölümü Öğrenci El Kitabı (2026-2027)",
+   "ilk5": [
+    "hazirlik-ogrenci-el-kitabi/p89",
+    "yo-0064/p127",
+    "staj-sss-muhendislik/p168",
+    "yo-0083/p76",
+    "staj-sss-muhendislik/p22"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q167",
+   "soru": "diplomamı ben gidip alamıyorum, annem benim yerime alabilir mi?",
+   "dayanak": [
+    "yo-0006/m14"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "yo-0086/p39",
+   "ilk_belge": "Endüstri Mühendisliği Bölümü Staj Uygulama Esasları",
+   "ilk5": [
+    "yo-0086/p39",
+    "yo-0083/p28",
+    "yo-0083/p78",
+    "staj-bilgilendirme-harita/p4",
+    "duzensiz-ogrenci-rehberi/p15"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q171",
+   "soru": "okulun diş hekimine öğrenci olarak gidebiliyo muyuz, randevuya geç kalırsam ne oluyo?",
+   "dayanak": [
+    "yo-0047/m5",
+    "yo-0047/m6"
+   ],
+   "kategori": "cok_kismi",
+   "ilk": "yo-0047/m6",
+   "ilk_belge": "Diş Hekimliği Hizmetleri Yönergesi",
+   "ilk5": [
+    "yo-0047/m6",
+    "yo-0047/m1",
+    "yo-0047/m7",
+    "yo-0047/m2",
+    "yo-0047/m4"
+   ],
+   "sira": 7
+  },
+  {
+   "id": "q173",
+   "soru": "kütüphaneden aynı anda kaç kitap alabiliyorum, süresi bitince uzatabiliyo muyum?",
+   "dayanak": [
+    "yo-0032/m4",
+    "yo-0032/m5"
+   ],
+   "kategori": "cok_kismi",
+   "ilk": "yo-0032/m12",
+   "ilk_belge": "Prof. Dr. Nejat GÖYÜNÇ Kütüphanesi Hizmetlerinden Yararlanma Yönergesi",
+   "ilk5": [
+    "yo-0032/m12",
+    "yo-0032/m13",
+    "yo-0032/m4",
+    "staj-sss-harita/p43",
+    "staj-sss-muhendislik/p51"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q175",
+   "soru": "muafiyet sınavına girerken yanımda ne olmalı, hasta olup giremezsem mazeret sınavı var mı?",
+   "dayanak": [
+    "muafiyet-sinavi/m4",
+    "muafiyet-sinavi/m2"
+   ],
+   "kategori": "cok_kismi",
+   "ilk": "muafiyet-sinavi/m2",
+   "ilk_belge": "Ön Lisans/Lisans Programları Ders Muafiyet Sınavı Uygulama Esasları",
+   "ilk5": [
+    "muafiyet-sinavi/m2",
+    "hazirlik/m10",
+    "lisans-yonetmelik/m29",
+    "staj-sss-harita/p114",
+    "staj-sss-muhendislik/p141"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q176",
+   "soru": "GTU 101 dersi için 1. sınıfta katıldığım etkinlikleri de sayabiliyo muyum, kaç tane etkinlik lazım?",
+   "dayanak": [
+    "gtu101/m4",
+    "gtu101/m5"
+   ],
+   "kategori": "cok_kismi",
+   "ilk": "gtu101/m7",
+   "ilk_belge": "GTU 101 Müfredat Dışı Etkinlik Uygulama Esasları",
+   "ilk5": [
+    "gtu101/m7",
+    "gtu110/m2",
+    "gtu101/m5",
+    "gtu110/m5",
+    "gtu101/m6"
+   ],
+   "sira": 7
+  },
+  {
+   "id": "q191",
+   "soru": "okulu dondurduğum dönemler şu 7 yıllık azami süreden sayılıyo mu yoksa süre duruyo mu?",
+   "dayanak": [
+    "lisans-yonetmelik/m19"
+   ],
+   "kategori": "madde_disi",
+   "ilk": "staj-sss-harita/p134",
+   "ilk_belge": "Harita Mühendisliği Staj SSS",
+   "ilk5": [
+    "staj-sss-harita/p134",
+    "staj-sss-muhendislik/p161",
+    "staj-sss-harita/p15",
+    "staj-sss-muhendislik/p137",
+    "staj-sss-muhendislik/p18"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q193",
+   "soru": "kendi bölümüm bitti mezun olucam ama yandal derslerim daha bitmedi, yandalı tamamlamak için bana kaç dönem ek süre veriyolar",
+   "dayanak": [
+    "yan-dal/m19"
+   ],
+   "kategori": "baska_belge",
+   "ilk": "staj-sss-muhendislik/p5",
+   "ilk_belge": "Staj Sıkça Sorulan Sorular (Biyomühendislik, Kimya Müh.)",
+   "ilk5": [
+    "staj-sss-muhendislik/p5",
+    "azami-sure/m2",
+    "yo-0006/m5",
+    "azami-sure/m9",
+    "azami-sure/m4"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q194",
+   "soru": "bilgisayar mühendisliğinde ilk zorunlu stajı yapabilmek için kaçıncı sınıfı bitirmiş olmam lazım ya da hangi dersleri geçmiş olmak gerekiyo",
+   "dayanak": [
+    "staj-muhendislik/m9"
+   ],
+   "kategori": "dogru_belge",
+   "ilk": "yatay-gecis-sss-iktisat/p1",
+   "ilk_belge": "İktisat Bölümü Yatay Geçiş SSS",
+   "ilk5": [
+    "yatay-gecis-sss-iktisat/p1",
+    "yo-0083/p4",
+    "yo-0083/p3",
+    "staj-muhendislik/m10",
+    "yo-0064/p63"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q197",
+   "soru": "başka ünide okuyan bi arkadaşım tez için bizim kütüphaneden kitap ödünç alabilir mi yoksa sadece içeride mi bakabiliyo",
+   "dayanak": [
+    "yo-0032/m3",
+    "yo-0032/m13"
+   ],
+   "kategori": "cok_kismi",
+   "ilk": "yo-0032/m13",
+   "ilk_belge": "Prof. Dr. Nejat GÖYÜNÇ Kütüphanesi Hizmetlerinden Yararlanma Yönergesi",
+   "ilk5": [
+    "yo-0032/m13",
+    "yo-0032/m12",
+    "yo-0032/m4",
+    "yo-0086/p39",
+    "staj-sss-harita/p27"
+   ],
+   "sira": null
+  },
+  {
+   "id": "q199",
+   "soru": "kampüse arabayla girmek için taşıt pulunu nerden çıkarıyoruz?",
+   "dayanak": [
+    "yo-0049/m13"
+   ],
+   "kategori": "dogru_belge",
+   "ilk": "yo-0049/m12",
+   "ilk_belge": "Güvenlik ve Trafik Uygulamaları Yönergesi",
+   "ilk5": [
+    "yo-0049/m12",
+    "yo-0039/m41",
+    "yo-0085/m6",
+    "sinav-uygulama-esaslari-muhendislik/p5",
+    "yo-0039/m31"
+   ],
+   "sira": null
+  }
+ ]
+}

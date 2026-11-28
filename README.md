@@ -159,6 +159,7 @@ scripts/
   testset_kontrol.py test setinin şema denetimi ve dağılımı
   tablo.py           sonuç tablosu tek komutla (dondurulmuş test seti, baseline)
   hata_analizi.py    kaçan soruları kategorilere ayırır (results/hata/)
+  sonuc_tablosu.py   son koşunun tablosu, yeniden arama yapmadan (results/sonuc.md)
   uyum.py            etiket uyumu: 40 soruluk örneklem, ikinci etiketler, κ (K-026)
   bolunme.py         madde kazancının ne kadarı kanıtın bölünmemesinden (olcumler §15)
   tara.py, envanter.py, web_secim.py   site taraması ve web içeriği (olcumler §7-8)

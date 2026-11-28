@@ -1,7 +1,8 @@
 <!--
 Final rapor taslağı (teslim 17 Aralık). Durum:
-- Yazıldı, okunacak: 3 Data, 4 Method, 5 Experimental setup.
-- Test koşusundan sonra (6-10 Aralık): Abstract'taki boşluklar, 6 Results, 7 Error analysis, 8 Ablation.
+- Yazıldı, okunacak: Abstract, 3 Data, 4 Method, 5 Experimental setup, 6 Results, 7 Error analysis,
+  8 Ablation. Son koşu 28 Kasım'da yapıldı (olcumler §21, results/sonuc.md).
+- Kalan: 3.3'teki uyum sonucu (Muhammed'in etiketleri), 9 Limitations, ekler.
 - Ömer Can: 1 Introduction, 2 Related work (araştırma lideri bölümü dahil).
 - Kayıtlar: sayıların hepsi docs/olcumler.md ve docs/kararlar.md'de, bölüm numaraları yorumlarda.
 -->
@@ -13,14 +14,15 @@ Team 15 (RAGTU), CSE 484/654 Natural Language Processing, Gebze Technical Univer
 ## Abstract
 
 Question answering over university regulations has to cut documents into chunks before retrieval.
-We ask whether cutting Turkish regulations at their numbered articles (MADDE) retrieves the sentence
-that answers a student's question more often than fixed-length windows of the same count. We build a
-versioned knowledge base of 114 Gebze Technical University sources and two indexes that differ only in
-chunk boundaries: 923 article chunks against 922 windows of 721 characters. Each answerable question
-among 150 hand-written test questions carries the verbatim sentence that answers it, so both conditions
-are scored on the same characters. With BM25 and multilingual-e5-base, windows reach evidence
-Recall@5 of 0.274 and 0.429. Article chunks reach [METHOD RESULT], a difference of [Δ] (95% CI [LOW,
-HIGH]). Removing the document-title prefix [ABLATION RESULT].
+We ask whether cutting Turkish regulations at their numbered articles (MADDE) retrieves the answer
+sentence more often than fixed-length windows of the same count. Two indexes over 114 Gebze Technical
+University sources differ only in chunk boundaries: 923 article chunks against 922 windows of 721
+characters. Every answerable test question carries the verbatim sentence that answers it. On 106
+comparable questions, articles raise evidence Recall@5 from 0.274 to 0.377 with BM25 (+10.4 points,
+95% CI [+3.3, +17.9]) and from 0.429 to 0.618 with multilingual-e5-base (+18.9, [+8.5, +28.8]). The
+gain survives removing the document-title prefix. Much of it comes from windows cutting the answer
+sentence in two. If a window gets credit for any part of that sentence, the BM25 gain disappears and
+the dense gain halves.
 
 ## 1 Introduction
 
@@ -245,18 +247,97 @@ and the bootstrap uses seed 0.
 
 ## 6 Results
 
-[After the test run, 6-10 December. Table: BM25 and e5, windows and articles, R@1, R@5, R@10, MRR@10
-with intervals, differences and McNemar, primary and all-PDF sets.]
+The method ran on the test set once, on 28 November, from a clean commit. As a check, the window
+condition of this run returned the same ranked list as the frozen baseline for every test question.
+
+| system | R@1 | R@5 | R@10 | MRR@10 |
+|---|---|---|---|---|
+| BM25, windows (baseline) | 0.142 [0.075, 0.208] | 0.274 [0.193, 0.358] | 0.335 [0.250, 0.425] | 0.186 [0.122, 0.256] |
+| BM25, articles (method) | 0.212 [0.137, 0.288] | 0.377 [0.288, 0.467] | 0.462 [0.368, 0.557] | 0.262 [0.189, 0.337] |
+| e5, windows (baseline) | 0.189 [0.118, 0.264] | 0.429 [0.340, 0.519] | 0.571 [0.472, 0.660] | 0.275 [0.207, 0.345] |
+| e5, articles (method) | 0.321 [0.236, 0.406] | 0.618 [0.528, 0.703] | 0.698 [0.613, 0.778] | 0.394 [0.317, 0.472] |
+
+*Table 3. Evidence recall on the primary test set (n = 106), mean and 95% bootstrap interval.*
+
+| retriever | article − window, R@5 | McNemar (article only / window only) | answer |
+|---|---|---|---|
+| BM25 | +0.104 [+0.033, +0.179] | 15 / 4, p = 0.019 | yes |
+| e5 | +0.189 [+0.085, +0.288] | 26 / 7, p = 0.001 | yes |
+
+*Table 4. Paired differences on the primary set.*
+
+The answer to the research question is yes for both retrievers. Article chunks retrieve the answer
+sentence more often, and both intervals stay above zero. The gain is larger with the dense retriever,
+which supports claim C1. Claim C2 predicted no distinguishable difference with BM25. It is refuted
+under our primary metric: BM25 gains 10.4 points. The other metrics move the same way, and on the
+all-PDF set (n = 123) the differences are +8.9 [+2.4, +15.4] for BM25 and +16.7 [+7.7, +25.6] for e5.
+
+On the dev set (37 questions, one author) BM25 had shown no gain (−2.7 points). We had written C2 from
+that observation. The test set, with three authors and almost three times as many questions, decided
+otherwise, as the protocol says it should.
 
 ## 7 Error analysis
 
-[After the test run. Baseline errors on test are already grouped (BM25 80, e5 63, six categories). Add
-the method's errors and the split analysis on test.]
+An error is a question whose evidence is not fully inside the top 5. Rules on the retrieved list assign
+each error to the first matching category, and we checked examples by hand.
+
+| category | BM25 windows | BM25 articles | e5 windows | e5 articles |
+|---|---|---|---|---|
+| multi-article question, only part of the evidence found | 6 | 6 | 5 | 7 |
+| evidence split across windows, one part found | 8 | 0 | 9 | 0 |
+| right document, wrong chunk | 16 | 13 | 18 | 9 |
+| look-alike document (another unit, older version) | 9 | 5 | 8 | 7 |
+| guides, FAQ PDFs and curricula fill the top 5 | 37 | 42 | 16 | 14 |
+| rules on another topic | 4 | 3 | 7 | 7 |
+| **all errors** | **80** | **69** | **63** | **44** |
+
+*Table 5. Errors at R@5 on the primary test set.*
+
+Two categories explain most of the gain. Split evidence disappears by construction, since an article
+is never cut. With e5, "right document, wrong chunk" halves (18 to 9). The title tells the retriever
+which document, and a whole article is easier to match to a question than a window holding half of one
+rule and half of the next. BM25's largest category grows instead: long FAQ and guide PDFs that repeat
+the question's words fill the top five. Those chunks are the same in both conditions, so chunking
+cannot fix them.
+
+**How much of the gain is the metric?** In 25 of the 106 questions a window boundary splits the
+evidence sentence. Our metric then needs both windows in the top 5, while an article needs one chunk.
+To measure this effect we also scored with a lenient rule, defined on the dev set before the test run:
+evidence counts as found if any chunk that overlaps it is retrieved.
+
+| retriever | strict (primary) | lenient [95%] | McNemar, lenient |
+|---|---|---|---|
+| BM25 | +0.104 | +0.019 [−0.047, +0.090] | 8 / 7, p = 1.000 |
+| e5 | +0.189 | +0.099 [0.000, +0.194] | 19 / 10, p = 0.136 |
+
+*Table 6. Article − window difference at R@5 under the strict and the lenient rule.*
+
+Under the lenient rule the BM25 gain disappears and the e5 gain halves. Its interval starts at exactly
+zero, so by our rule it is not distinguishable. We read both numbers together. The strict rule is the
+one we fixed in advance, and it matters for question answering: a window that holds half of a rule
+hands the language model half of the answer. The lenient rule is generous to windows, because a
+fragment may not answer the question. What it shows is where the gain comes from. Much of it is not a
+better ranking but the fact that an article keeps the answer sentence whole.
 
 ## 8 Ablation
 
-[After the test run. On dev (37 questions), without the title the e5 difference fell from +23.0 to
-+9.5 points and its interval included zero.]
+We removed the document-title prefix from both conditions and ran the test set once more.
+
+| retriever | windows | articles | article − window [95%] | McNemar |
+|---|---|---|---|---|
+| BM25, no title | 0.236 | 0.354 | +0.118 [+0.052, +0.193] | 14 / 3, p = 0.013 |
+| e5, no title | 0.311 | 0.458 | +0.146 [+0.057, +0.241] | 20 / 6, p = 0.009 |
+
+*Table 7. R@5 without the document-title prefix, primary test set.*
+
+Articles still win with both retrievers, so claim C3 holds: the gain does not come only from
+identifying the document. The title helps both conditions, and with e5 it helps articles more
+(−16.0 points without it, against −11.8 for windows). Under the lenient rule the e5 difference without
+the title is +7.5 [−1.9, +17.0] and no longer distinguishable.
+
+On the dev set this ablation pointed the other way: the e5 difference fell to +9.5 points and its
+interval included zero. As with C2, the larger test set reversed a dev observation. We report both
+because the reversal is itself a finding about how little 37 questions from one author can tell.
 
 ## 9 Limitations
 

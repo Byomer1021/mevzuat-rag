@@ -1133,3 +1133,66 @@ temiz "bilmiyorum" 1/8, cevap verip sonda "bilmiyorum" 0. Elle puanlanmadı.
 Atıf ölçüsü doğruluğu ölçmediği için (4B'de atıf +2, doğru +4) 5 + 2'nin
 8B'ye etkisi bilinmiyor. Demo bu cevaplarla kuruldu (README).
 
+## 21. Son koşu: yöntem test setinde, bir kez (2026-11-28)
+
+**Ne.** Protokolün tek koşusu (K-022, kararlar ve rapor §5.4). Takvimde 6-10
+Aralık'tı. Deney donmuş olduğu ve analizler dev'de önceden yazıldığı için
+öne alındı. Commit `49e4e7e`, çalışma ağacı temiz. Deneyin kodu ve test seti
+`42193fe`'den (test setinin dondurulduğu commit) beri değişmemiş, `git diff`
+boş. Dört koşu, aynı makine (CPU), 3.5 dakika:
+`deney.py --bolum test --son --arama bm25|e5 [--onek-yok]`.
+
+**Kontrol.** Koşunun pencere koşulu, dondurulmuş baseline ile (§14)
+106 / 106 ve 123 / 123 soruda aynı getirilen listeyi ve kapsamı veriyor.
+Test setinin özeti aynı (`b4bae07e3a80`).
+
+**Sonuç (birincil, n = 106, R@5).**
+
+| | pencere | madde | fark [95%] | McNemar |
+|---|---|---|---|---|
+| BM25 | 0.274 | 0.377 | +0.104 [+0.033, +0.179] | 15 / 4, p = 0.019 |
+| e5 | 0.429 | 0.618 | +0.189 [+0.085, +0.288] | 26 / 7, p = 0.001 |
+| BM25, önek yok | 0.236 | 0.354 | +0.118 [+0.052, +0.193] | 14 / 3, p = 0.013 |
+| e5, önek yok | 0.311 | 0.458 | +0.146 [+0.057, +0.241] | 20 / 6, p = 0.009 |
+
+Bütün tablo (R@1, R@10, MRR@10, tüm PDF kümesi): `results/sonuc.md`
+(`scripts/sonuc_tablosu.py`). Tüm PDF kümesinde (n = 123) R@5 farkı BM25
++0.089 [+0.024, +0.154], e5 +0.167 [+0.077, +0.256].
+
+**Bölünme analizi (§15'in betiği, test).** 106 sorunun 25'inde kanıt
+pencere sınırında bölünüyor. Gevşek ölçütte (örtüşen bir parça yeter):
+
+| | sıkı fark | gevşek fark [95%] | McNemar (gevşek) |
+|---|---|---|---|
+| BM25 | +0.104 | +0.019 [-0.047, +0.090] | 8 / 7, p = 1.000 |
+| e5 | +0.189 | +0.099 [0.000, +0.194] | 19 / 10, p = 0.136 |
+| e5, önek yok | +0.146 | +0.075 [-0.019, +0.170] | 17 / 11, p = 0.345 |
+
+e5'te gevşek aralığın alt ucu tam 0.000 (yuvarlama değil).
+
+**Hata analizi (yöntem, R@5'te kaçan).** BM25 69 (pencerede 80), e5 44
+(63). Kategoriler, madde / pencere: BM25 çok maddeli 6/6, bölünmüş 0/8, doğru
+belge yanlış parça 13/16, benzer belge 5/9, rehber ve SSS ilk 5'te 42/37,
+başka konu 3/4. e5: 7/5, 0/9, 9/18, 7/8, 14/16, 7/7.
+`results/hata/{bm25,e5}-test-madde.md`.
+
+**Ne anlama geliyor.**
+- Araştırma sorusu: iki aramada da "evet". Aralıklar sıfırın üstünde.
+- C1 (e5'te maddeler kazanır) destekleniyor: +18.9 puan.
+- C2 (BM25'te fark ayırt edilemez) **desteklenmiyor**: BM25'te de +10.4.
+  Dev'de (§12, n = 37) -2.7'ydi.
+- C3 (kazanç başlık önekinden değil sınırlardan) **destekleniyor**: önek
+  kaldırılınca e5 farkı +14.6 ve aralık sıfırın üstünde. Dev'de (§16) +9.5
+  ve sıfırı içeriyordu. Önek iki koşulu da düşürüyor (e5 madde -16.0,
+  pencere -11.8 puan), maddeleri daha çok.
+- Kazancın büyük kısmı kanıt cümlesinin bölünmemesinden. BM25'te gevşek
+  ölçütte fark kalmıyor. e5'te yarıya iniyor ve aralık sıfıra değiyor.
+  Sıkı ölçüt önceden seçilen birincil ölçü ve RAG için anlamlı (modele
+  yarım kural gitmesi gerçek bir kayıp). Gevşek ölçüt pencerelere cömert.
+  Raporda ikisi birlikte yazılır.
+- Dev'in iki tahmini (C2, C3) testte tersine döndü. Dev 37 soru, tek
+  yazar. Karar önceden yazıldığı gibi testin.
+
+**Ne anlama gelmiyor.** Tek koşu, tek test seti, 106 soru. Sorular ağırlıkla
+lisans yönetmeliğinden. Etiket uyumu (K-026) henüz tamamlanmadı.
+
