@@ -380,6 +380,36 @@ The gold label is the only credited source, although 3-4 of 40 audited questions
 Agreement is measured on 40 questions. 43 articles exceed e5's input. The generation step tends to answer
 unanswerable questions.]
 
+## References
+
+agirgol. 2026. turkish-legal-retrieval. GitHub repository,
+https://github.com/agirgol/turkish-legal-retrieval (accessed 28 November 2026).
+
+Antonio Jimeno Yepes, Yao You, Jan Milczek, Sebastian Laverde, and Renyu Li. 2024. Financial Report
+Chunking for Effective Retrieval Augmented Generation. arXiv:2402.05131.
+
+Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal, Heinrich
+Küttler, Mike Lewis, Wen-tau Yih, Tim Rocktäschel, Sebastian Riedel, and Douwe Kiela. 2020.
+Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. In Advances in Neural Information
+Processing Systems (NeurIPS 2020). arXiv:2005.11401.
+
+Nicholas Pipitone and Ghita Houir Alami. 2024. LegalBench-RAG: A Benchmark for Retrieval-Augmented
+Generation in the Legal Domain. arXiv:2408.10343.
+
+Renyi Qu, Ruixuan Tu, and Forrest Sheng Bao. 2025. Is Semantic Chunking Worth the Computational Cost?
+In Findings of the Association for Computational Linguistics: NAACL 2025, pages 2155–2177.
+
+Markus Reuter, Tobias Lingenberg, Rūta Liepiņa, Francesca Lagioia, Marco Lippi, Giovanni Sartor, Andrea
+Passerini, and Burcu Sayin. 2025. Towards Reliable Retrieval in RAG Systems for Large Legal Datasets.
+In Proceedings of the 7th Natural Legal Language Processing Workshop (NLLP 2025), co-located with
+EMNLP 2025. arXiv:2510.06999.
+
+Stephen Robertson and Hugo Zaragoza. 2009. The Probabilistic Relevance Framework: BM25 and Beyond.
+Foundations and Trends in Information Retrieval, 3(4):333–389.
+
+Liang Wang, Nan Yang, Xiaolong Huang, Linjun Yang, Rangan Majumder, and Furu Wei. 2024. Multilingual E5
+Text Embeddings: A Technical Report. arXiv:2402.05672.
+
 ## Appendix
 
 **A. Answer generation (dev).** [Pilot of Qwen3-4B and Qwen3-8B, blind manual scoring of 153 answers.]
